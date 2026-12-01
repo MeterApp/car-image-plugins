@@ -33,9 +33,9 @@ nested plugin directory, which is why one repository serves all four channels.
   counts as one vehicle image like any other. Free: $0, 30 images per
   account in total, not per month, then a one-time courtesy of 30 more,
   100 credits once at signup, evaluation and personal projects; Pro
-  $49/month: 2,500 images and 1,000 credits a month, a commercial license
+  $99/month: 2,500 images and 1,000 credits a month, a commercial license
   while subscribed (stored copies deleted within 30 days after the plan
-  ends); Business $99/month: 10,000 images and 4,000 credits a month;
+  ends); Business $199/month: 10,000 images and 4,000 credits a month;
   Enterprise: custom. No overage (a `402` until the 1st; Free's images do
   not reset); credits are not
   sold and pay only for quality upgrades (20 per view). A 3D model is a
