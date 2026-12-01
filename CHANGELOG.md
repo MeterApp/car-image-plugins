@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.35.1 — 2026-12-01
+
+- Packs: the `car-image-sdk` and `car-image-support` skills say Image Packs and Vehicle Packs are sold at any quantity from 20 (100 before), a quantity under 100 at the first tier's rate. No tool, scope or sign-in change.
+
 ## 1.35.0 — 2026-11-25
 
 - 3D models are a beta paid upfront: $5 per vehicle and color, a one-time payment a person makes in Stripe Checkout before anything is built. Credits no longer buy a 3D model and no plan includes one. `create_3d_model` (`POST /api/v1/3d`) for a vehicle and color the account has not paid for starts nothing and answers `402` `model_3d_payment_required` with `checkout_url`; the agent stops and hands the human that link with the price, and after the payment the same call returns the model (`billing.already_owned: true`). A model that cannot be built is refunded to the card automatically, and models ordered with credits before 2026-11-25 stay owned. The car-3d skill teaches the new order of work, with the `402` body and the new `billing` object; the other skills and the README say the same.
