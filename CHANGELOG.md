@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.35.2 — 2026-12-02
+
+- An image that is not prepared yet is queued instead of made while the call waits. `get_car_image` (`GET /api/v1/images/car`) answers `409` `image_queued` at once: not a failure, nothing counted or charged, with `eta` (an estimate; typically about 8 minutes for one image, about 25 for a view other than front-3-4 of a vehicle with no image yet), `retry_after_seconds` and `notify`. The agent tells the person when to expect it, makes the same call again later and never substitutes another vehicle or view. `create_car_image_urls` still returns every URL and lists such images under `queue.images`; the URL serves the image once prepared. Code can be told instead of asking again: the account's webhook endpoints get `image.ready`, and `notify=email` on the request emails the address on the account once. The car-image, car-image-mcp, car-image-urls, car-image-sdk and vehicle-catalog skills, the error reference and the README say so in place of the earlier waits in seconds. No tool, scope or sign-in change.
+
 ## 1.35.1 — 2026-12-01
 
 - Packs: the `car-image-sdk` and `car-image-support` skills say Image Packs and Vehicle Packs are sold at any quantity from 20 (100 before), a quantity under 100 at the first tier's rate. No tool, scope or sign-in change.

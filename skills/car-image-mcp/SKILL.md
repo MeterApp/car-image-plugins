@@ -105,7 +105,7 @@ Two count against the plan's monthly vehicle images (a view the catalog has not 
 
 ### Check prepared images and quality before generating
 
-After resolving the vehicle, call `get_image_availability({ vehicle, view, color })` when the human wants to know whether it is ready or what quality they will receive. Omit `view` to check all nine. Tell them **prepared means cached and quick to serve from storage, without waiting for a new render**. Read each view's `cached`, `quality` (`standard`, `enhanced`, `premium`, or null), `upgrade_in_progress` and `render_eta`, and `verified` (true: the image served for that view was compared with the manufacturer's own material for that model year and matched; false says only that the view has not been verified yet, as most have not, never that it is wrong); the check is free, renders nothing, queues nothing and counts no image usage. It does not authorize a render or a quality upgrade. The public `preview_car_image` checks stored preview tiles; a missing preview does not establish that an authenticated image needs generation. Local stdio needs SDK 1.36.0 / CLI 1.27.0.
+After resolving the vehicle, call `get_image_availability({ vehicle, view, color })` when the human wants to know whether it is ready or what quality they will receive. Omit `view` to check all nine. Tell them **prepared means stored and served at once, in any color and size**; a view that is not prepared is put in the queue when it is asked for. Read each view's `cached`, `quality` (`standard`, `enhanced`, `premium`, or null), `upgrade_in_progress` and `render_eta` (for a view that is not prepared, the queue's wait in seconds, an estimate), and `verified` (true: the image served for that view was compared with the manufacturer's own material for that model year and matched; false says only that the view has not been verified yet, as most have not, never that it is wrong); the check is free, renders nothing, queues nothing and counts no image usage. It does not authorize asking for an image or a quality upgrade. The public `preview_car_image` checks stored preview tiles; a missing preview does not establish that an authenticated image is not prepared. Local stdio needs SDK 1.36.0 / CLI 1.27.0.
 
 ### Twenty-two more with `?toolset=all` or `--toolset all`
 
@@ -183,9 +183,21 @@ A `401` with `WWW-Authenticate: Bearer realm="Car Image API", resource_metadata=
 
 **Calls fail with 403.** The key lacks `images:read`. Create a correctly scoped key.
 
-**Everything is slow the first time.** A vehicle's first image typically takes under 20 seconds (about 25 in a view other than the default front-3-4), and a further view nobody has asked for yet about 15; after that it is stored and comes back in about a second, in any color. This is expected, not a connection problem.
+**A tool answers 409 `image_queued`.** Expected, not a failure and not a connection problem: the view is not prepared yet and is in the queue, and nothing was counted or charged. Tell the person when to expect it (`eta.estimated_ready_at`; typically about 8 minutes for one image, about 25 for a view other than front-3-4 of a vehicle with no image yet; an estimate) and make the same call again after `retry_after_seconds`. Do not loop, raise a timeout or switch to another vehicle or view. The section below has the whole procedure.
 
 **A tool returns 429.** The per-key limit is 120 requests per minute on Free and Pro, 600 on Business and 1,200 on Enterprise, and every account also has a limit across all its keys (`code: "account_rate_limited"`). Wait the `Retry-After` seconds. If a batch job triggers this repeatedly, lower its concurrency. A 429 with `code: "account_generation_cap"` is different: the account has used its plan's share of today's render budget, cached images keep serving, and new renders resume at midnight UTC.
+
+## An image that is not prepared yet is queued
+
+A view the catalog has not prepared yet is not made while the call waits. `get_car_image` answers at once with `409` and `code: "image_queued"`. This is expected: it is not a failure and not a connection problem, and nothing is counted or charged.
+
+- **Tell the person when to expect it.** The answer carries `eta` (`typical_seconds`, `slow_seconds`, `estimated_ready_at`). One image is typically ready in about 8 minutes. For a vehicle with no image yet, a view other than front-3-4 typically takes about 25 minutes, because the vehicle's first image is prepared first and the others from it. It is an estimate: say "typically" or "around", never promise a time.
+- **Ask again later with the same call.** Wait `retry_after_seconds` (the `Retry-After` header, 30 to 600 seconds). Asking earlier is free and answers the same `409` with what is left of the wait, so do not loop and do not hold the conversation: tell the person to ask again around `eta.estimated_ready_at`.
+- **Never substitute another vehicle or view** to have something to show. Offer a view that is already prepared only as the person's choice (`get_image_availability` says which are, free).
+- **Signed URLs still come back.** `create_car_image_urls` returns every URL and lists the images that are not prepared under `queue.images` (`index`, `queued_at`, `eta`). Such a URL answers `409` `image_queued` until its image is prepared, stays valid, and serves it after. Give the person the URL and the time to expect it.
+- **For code, two ways to be told instead of asking again:** the account's webhook endpoints receive a signed `image.ready` event, and `notify=email` on `GET /api/v1/images/car` (`"notify": "email"` in a `POST /api/v1/image-urls` body) emails the address on the account once when what the request queued is ready.
+
+Once prepared, a view is stored and every color and size of it is served from storage. An account may queue as many views a day as its plan may start new images; past that the answer is `429` with `code: "generation_rate_limited"`.
 
 ## Keeping the key safe
 
