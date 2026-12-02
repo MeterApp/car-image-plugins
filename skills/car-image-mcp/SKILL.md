@@ -1,6 +1,6 @@
 ---
 name: car-image-mcp
-description: Connect an agent, IDE or chat app to the Car Image API over MCP, and fix it when the tools do not appear. Covers the hosted HTTP server, the catalog server that needs no sign-in (lookups and free previews), the local stdio alternative, browser OAuth sign-in for plugin installs and chat-app connectors (the plugin takes no key), API-key setup for connections a person adds themselves in Claude Code, Codex, Cursor, Claude Desktop and generic MCP hosts, what each of the twelve core tools costs (catalog lookups, VIN decoding, images, signed URLs, the account) and which twenty-two more ?toolset=all adds (image reports, make logos, 3D models, image options, the API reference, pricing, help and billing links), and how to diagnose a 401, a missing server or an empty tool list. Use for setup, configuration and connection troubleshooting; do not use for calling the API from code (car-image-sdk) or for image workflows once the tools already work (car-image).
+description: Connect an agent, IDE or chat app to the Car Image API over MCP, and fix it when the tools do not appear. Covers the hosted HTTP server, the catalog server that needs no sign-in (lookups and free previews), the local stdio alternative, browser OAuth sign-in for plugin installs and chat-app connectors (the plugin takes no key), API-key setup for connections a person adds themselves in Claude Code, Codex, Cursor, Claude Desktop and generic MCP hosts, what each of the twelve core tools costs (catalog lookups, VIN decoding, images, signed URLs, the account) and which twenty-three more ?toolset=all adds (image reports, make logos, 3D models, image options, the API reference, pricing, help and billing links), and how to diagnose a 401, a missing server or an empty tool list. Use for setup, configuration and connection troubleshooting; do not use for calling the API from code (car-image-sdk) or for image workflows once the tools already work (car-image).
 ---
 
 **ChatGPT image card:** For a requested image, after the free vehicle lookup, use `create_car_image_urls` with the returned `vehicle` id, `ttl_seconds: 604800`, `max_uses: 0`, and renewal off. ChatGPT displays the returned images in an inline card. Do not call `get_car_image` first or make another image call to fix display. Reuse an unexpired URL. If the card is unavailable, show the exact returned URL as a clickable link and state expiry. These ChatGPT instructions take precedence over the general chat examples below. Other hosts keep their own display workflow.
@@ -16,7 +16,7 @@ Two servers expose the same tools. Prefer the hosted one — there is nothing to
 
 A third, the **catalog server** at `https://carimage.dev/api/mcp/catalog`, needs no account at all: `resolve_vehicle`, `search_vehicles`, `check_vehicles` (a list of up to 50 in one call, without views), `list_image_options`, `get_pricing`, `search_help` and `describe_api`, plus `preview_car_image`, the picture a vehicle's page on carimage.dev already shows, free. It renders nothing and reads no account, so it never asks anyone to sign in. The plugin connects it next to the hosted server, so an install can look cars up and show previews before the user signs in.
 
-The hosted server defaults to all forty-one tools. Use `?toolset=core` for the twelve core tools an agent needs to find a vehicle, render it and watch the balance: `resolve_vehicle`, `search_vehicles`, `decode_vin`, `check_vehicles`, `get_image_availability`, `get_car_image`, `create_car_image_urls`, `get_account`, `request_feature`, `report_issue`, `upvote_feedback` and `submit_review`. Image reports, make logos, 3D models, image options, the API reference, pricing, help and billing links are twenty-two more with `?toolset=all` on the hosted URL or `--toolset all` for `car-image mcp`, forty-one tools in all. Fewer tools cost the agent less context and make the right one easier to pick, so opt in when the agent should also fetch logos, make 3D models or answer product and billing questions; the plugin does.
+The hosted server defaults to all forty-two tools. Use `?toolset=core` for the twelve core tools an agent needs to find a vehicle, render it and watch the balance: `resolve_vehicle`, `search_vehicles`, `decode_vin`, `check_vehicles`, `get_image_availability`, `get_car_image`, `create_car_image_urls`, `get_account`, `request_feature`, `report_issue`, `upvote_feedback` and `submit_review`. Image reports, make logos, 3D models, image options, the API reference, pricing, help and billing links are twenty-three more with `?toolset=all` on the hosted URL or `--toolset all` for `car-image mcp`, forty-two tools in all. Fewer tools cost the agent less context and make the right one easier to pick, so opt in when the agent should also fetch logos, make 3D models or answer product and billing questions; the plugin does.
 
 ## Plugin installs: sign in with your browser
 
@@ -30,7 +30,7 @@ Upgrading from an older release? Update the plugin, restart the host, and sign i
 
 ## Chat apps: add it as a connector
 
-A chat app that takes remote MCP servers (custom connectors in Claude, connectors or apps in ChatGPT) needs only the URL: `https://carimage.dev/api/mcp`, for all forty-one tools. The app discovers the sign-in itself (`/.well-known/oauth-protected-resource`), opens Car Image in the browser, and the human approves `images:read` and `account:read` on the consent screen. There is no key to paste, and payments for a connected app are completed by the user in the browser. Direct payment tools require an owner-authorized key with `billing:purchase`.
+A chat app that takes remote MCP servers (custom connectors in Claude, connectors or apps in ChatGPT) needs only the URL: `https://carimage.dev/api/mcp`, for all forty-two tools. The app discovers the sign-in itself (`/.well-known/oauth-protected-resource`), opens Car Image in the browser, and the human approves `images:read` and `account:read` on the consent screen. There is no key to paste, and payments for a connected app are completed by the user in the browser. Direct payment tools require an owner-authorized key with `billing:purchase`.
 
 Once connected, a request for a picture of a car is two tool calls: `resolve_vehicle` (free), then `get_car_image` with the id it returned (one vehicle image of the plan's month); a chat app shows the returned picture inline. In a terminal, where a tool's image does not reach the person, `create_car_image_urls` instead, with the URL as a link. The `car-image` skill has the conversation workflow.
 
@@ -80,7 +80,7 @@ Local stdio instead, using the key `car-image login` saved:
 claude mcp add car-image-local -- npx -y @meterapp/car-image@latest mcp
 ```
 
-Append `--toolset all` after `mcp` for all forty-one tools.
+Append `--toolset all` after `mcp` for all forty-two tools.
 
 ## The tools
 
@@ -107,7 +107,7 @@ Two count against the plan's monthly vehicle images (a view the catalog has not 
 
 After resolving the vehicle, call `get_image_availability({ vehicle, view, color })` when the human wants to know whether it is ready or what quality they will receive. Omit `view` to check all nine. Tell them **prepared means stored and served at once, in any color and size**; a view that is not prepared is put in the queue when it is asked for. Read each view's `cached`, `quality` (`standard`, `enhanced`, `premium`, or null), `upgrade_in_progress` and `render_eta` (for a view that is not prepared, the queue's wait in seconds, an estimate), and `verified` (true: the image served for that view was compared with the manufacturer's own material for that model year and matched; false says only that the view has not been verified yet, as most have not, never that it is wrong); the check is free, renders nothing, queues nothing and counts no image usage. It does not authorize asking for an image or a quality upgrade. The public `preview_car_image` checks stored preview tiles; a missing preview does not establish that an authenticated image is not prepared. Local stdio needs SDK 1.36.0 / CLI 1.27.0.
 
-### Twenty-two more with `?toolset=all` or `--toolset all`
+### Twenty-three more with `?toolset=all` or `--toolset all`
 
 | Tool | Costs |
 | --- | --- |
@@ -133,12 +133,13 @@ After resolving the vehicle, call `get_image_availability({ vehicle, view, color
 | `pay_invoice` | charges a fresh payment token for an open plan invoice (a renewal), under the same limit |
 | `list_members` | free; the organization's members and teams with their roles, read only |
 | `list_webhooks` | free; the account's webhook endpoints, their events, status and failure streak, read only |
+| `list_counted_images` | free; the vehicle images counted toward a month's allowance, oldest first, paginated by `next_cursor`, read only |
 
 `get_make_logo` takes a make and the image transforms and returns an inline logo: no model, view or paint, no signed URL and no trademark license; it counts as one vehicle image on the plan, once per make a month. `create_3d_model` is a beta paid upfront: for a vehicle and color the account has not paid for it starts nothing and answers `402` (`model_3d_payment_required`) with a `checkout_url` for the human ($5). Once they have paid, the same call returns the model for nothing (`billing.already_owned`). It takes `publish`; `get_3d_model` polls it and returns `public` once published; `publish_3d_model` hosts a model at key-free URLs with a two-line `<car-3d>` embed, or takes it down with `unpublish: true` (the `car-3d` skill). `list_image_options` lists every valid view, color, size, fit mode, background and format, and `describe_api` explains any REST endpoint from the OpenAPI document. `get_pricing` and `search_help` answer product questions from the published sources, the two link tools prepare a purchase or open billing settings without charging anything, and `purchase_plan` and `pay_invoice` pay with a payment token only where the owner set an agent spending limit and allowed the key (the `car-image-support` skill). The hosted default and the marketplace plugin both include these tools.
 
 ## Verifying
 
-Ask the host to list tools (`/mcp` in Claude Code and Codex). The bare hosted URL and `?toolset=all` expose **forty-one** tools. Use `?toolset=core` for **twelve** tools. Plain `car-image mcp` uses core and takes `--toolset all` for the full set. The Git marketplace install also connects `car-image-catalog` for free lookups, previews and product reference before sign-in. The ChatGPT directory connection lists the tools OpenAI has approved for its registered URL. If a tool is missing there, check the actual tool list and explain the available options to the user.
+Ask the host to list tools (`/mcp` in Claude Code and Codex). The bare hosted URL and `?toolset=all` expose **forty-two** tools. Use `?toolset=core` for **twelve** tools. Plain `car-image mcp` uses core and takes `--toolset all` for the full set. The Git marketplace install also connects `car-image-catalog` for free lookups, previews and product reference before sign-in. The ChatGPT directory connection lists the tools OpenAI has approved for its registered URL. If a tool is missing there, check the actual tool list and explain the available options to the user.
 
 A free end-to-end check that spends nothing:
 
