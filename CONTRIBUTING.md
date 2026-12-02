@@ -1,4 +1,4 @@
-# AGENTS.md — the Car Image cross-agent plugin
+# Contributing — the Car Image cross-agent plugin
 
 One plugin, packaged natively for Claude Code, Codex and Cursor, plus the
 vendor-neutral Open Plugins manifest. This directory is the source of truth and
