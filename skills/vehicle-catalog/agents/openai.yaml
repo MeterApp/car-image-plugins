@@ -1,7 +1,7 @@
 interface:
   display_name: "Vehicle Catalog"
-  short_description: "Look a vehicle up before you render it"
-  default_prompt: "Use $vehicle-catalog to look the vehicle up and get its vehicle id before rendering it. Use front-3-4 (35 degrees, facing left) when no view is requested."
+  short_description: "Find a vehicle before requesting its image"
+  default_prompt: "Use $vehicle-catalog to look the vehicle up and get its vehicle id before requesting the image. Use front-3-4 (35 degrees, facing left) when no view is requested."
 dependencies:
   tools:
     - type: "mcp"

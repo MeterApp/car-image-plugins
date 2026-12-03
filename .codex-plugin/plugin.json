@@ -1,7 +1,7 @@
 {
   "name": "car-image",
-  "version": "1.35.3",
-  "description": "Studio-quality, transparent-background vehicle images for any project. Show any make, model and year in 9 views and any paint color, create signed URLs a browser can load without a key, decode VINs for free, or build a 3D model of any vehicle.",
+  "version": "1.35.4",
+  "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
   "author": {
     "name": "Meter",
     "email": "jonathan@carimage.dev",
@@ -14,7 +14,7 @@
     "car",
     "vehicle",
     "image",
-    "render",
+    "catalog",
     "automotive",
     "mcp",
     "png",
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "Car Image API",
     "shortDescription": "Vehicle images in your chat",
-    "longDescription": "Show a vehicle directly in your conversation or add it to a page, email or document. Find a make, model and year in the catalog, then render it on a transparent background in nine camera views and any paint color. Signed image URLs load without an API key in the browser. Decode VINs, fetch catalog make logos, or create textured 3D models in GLB, USDZ and FBX formats.",
+    "longDescription": "Show a vehicle directly in your conversation or add it to a page, email or document. Find a make, model and year in the catalog, then request an image with a transparent background in any of nine angles and any paint color. Prepared views are ready to use. Other views are prepared on request. Signed image URLs load without an API key in the browser. Decode VINs, fetch catalog make logos, or order textured 3D models (beta) in GLB, USDZ and FBX formats.",
     "developerName": "Meter",
     "category": "Developer Tools",
     "capabilities": [

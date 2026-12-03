@@ -1,11 +1,11 @@
 ---
 name: car-3d
-description: Get a textured 3D model (GLB, USDZ, FBX and a thumbnail) of any real vehicle in any paint color from the Car Image API, for AR views, configurators, game assets, product pages and 3D scenes, and put it on a web page with a two-line embed that Car Image hosts. Covers the order of work (look the vehicle up, say the price, create by vehicle id, hand the human the Checkout link, create again once it is paid), what a model costs (a beta at $5 per vehicle and color, paid upfront by the human in Stripe Checkout, free once the account owns that vehicle in that color), how long it takes and how to wait in a conversation, polling versus webhooks, verifying the webhook signature, downloading the files, publishing a model and the <car-3d> element. Use when the user wants a 3D model, a GLB, a USDZ, an FBX, an AR-ready asset of a car, or a 3D car on a page; do not use for 2D renders (car-image), signed image URLs (car-image-urls) or finding which vehicle to model (vehicle-catalog).
+description: Order a textured 3D model (GLB, USDZ, FBX and a thumbnail) of any catalog vehicle in any paint color from the Car Image API, for AR views, configurators, game assets, product pages and 3D scenes, and put it on a web page with a two-line embed that Car Image hosts. Covers the order of work (look the vehicle up, say the price, create by vehicle id, hand the human the Checkout link, create again once it is paid), what a model costs (a beta at $5 per vehicle and color, paid upfront by the human in Stripe Checkout, free once the account owns that vehicle in that color), how long it takes and how to wait in a conversation, polling versus webhooks, verifying the webhook signature, downloading the files, publishing a model and the <car-3d> element. Use when the user wants a 3D model, a GLB, a USDZ, an FBX, an AR-ready asset of a car, or a 3D car on a page; do not use for vehicle images (car-image), signed image URLs (car-image-urls) or finding which vehicle to model (vehicle-catalog).
 ---
 
-# 3D models of real vehicles
+# Textured 3D vehicle models
 
-`POST /api/v1/3d` turns any catalog vehicle, in any paint, into a textured 3D model: **GLB, USDZ, FBX, a thumbnail and `glb_web`**, a smaller browser build of the GLB. Models are built from the same renders the image API serves, so a model matches the pictures the user already shows, and every color of a vehicle is one mesh with a different texture. 3D models are in **beta** and cost **$5 per vehicle and color**, paid upfront by a person in Stripe Checkout before anything is built.
+`POST /api/v1/3d` turns any catalog vehicle, in any paint, into a textured 3D model: **GLB, USDZ, FBX, a thumbnail and `glb_web`**, a smaller browser build of the GLB. Each model uses reference views from the image catalog. All paint colors for a vehicle share the same mesh and use different paint textures. 3D models are in **beta** and cost **$5 per vehicle and color**, paid upfront by a person in Stripe Checkout before anything is built.
 
 With MCP connected the tools are `create_3d_model`, `get_3d_model` and `publish_3d_model`; the hosted endpoint and marketplace plugin include them by default, and stdio includes them with `--toolset all` (the `car-image-mcp` skill). Over REST: `POST /api/v1/3d`, `GET /api/v1/3d/{id}`, `GET /api/v1/3d/{id}/files/{kind}`, `GET /api/v1/3d?limit=`, `POST|DELETE /api/v1/3d/{id}/publish`, and the key-free `GET /api/v1/3d/public/{public_id}`. The CLI has `car-image 3d create|get|download|list|publish`; the SDK has `create3dModel`, `get3dModel`, `list3dModels`, `download3dModel`, `publish3dModel` and `unpublish3dModel`. Full reference: [`/docs/3d`](https://carimage.dev/docs/3d?ref=plugin).
 
@@ -29,7 +29,7 @@ With MCP connected the tools are `create_3d_model`, `get_3d_model` and `publish_
 
 | Case | Wall time | Why |
 | --- | --- | --- |
-| First model of a vehicle | **10–20 minutes** | The four source views are rendered and waited for (`stage: views`), the mesh is built and finished (`geometry`) and the color composed (`texture`). |
+| First model of a vehicle | **10–20 minutes** | The build waits for four prepared reference views (`stage: views`). It then builds and finishes the mesh (`geometry`) and applies the paint texture (`texture`). |
 | Another color of the same vehicle | **1–2 minutes** | The finished mesh already exists; only the paint changes. |
 | The model already exists (someone asked for this vehicle in this color) | immediate once paid | `200` with `status: "ready"` and the files. The price is the same: an account that has not paid gets the `402` first. |
 
@@ -71,7 +71,7 @@ For a vehicle and color the account has not paid for, `402` (`application/proble
 
 `checkout_url` is for a person: they open it, sign in and pay $5, and **the payment starts the build**. It is a full link on carimage.dev, shortened here: pass it on exactly as it came (the tool's link ends `ref=agent-mcp`). The paid order shows in `GET /api/v1/3d` and on the dashboard.
 
-After the payment the same request answers `202 Accepted` while the model is queued or processing, `200` when it is ready:
+After the payment the same request answers `202 Accepted` while the model is queued or processing, `200` when it is ready. The example response is abbreviated. See the [3D API reference](https://carimage.dev/docs/3d?ref=plugin) for the full response.
 
 ```json
 {
@@ -79,7 +79,7 @@ After the payment the same request answers `202 Accepted` while the model is que
     "id": "0c5e0b2a-…", "object": "3d_model",
     "status": "processing", "progress": 35, "stage": "geometry",
     "vehicle": { "id": "veh_errc87t1jgata", "make": "toyota", "model": "camry", "year": 2025 },
-    "color": "red", "generator": "meshy-7.1",
+    "color": "red",
     "files": null, "polycount": null, "error": null,
     "estimated_seconds_remaining": 170, "webhook": null,
     "public": { "id": "m3d_7f2k9q4hxn2b5c8d", "url": "https://carimage.dev/api/v1/3d/public/m3d_7f2k9q4hxn2b5c8d", "files": null, "embed": { "script": "https://carimage.dev/embed/3d.js", "html": "<script src=\"https://carimage.dev/embed/3d.js\" async></script>\n<car-3d model=\"m3d_7f2k9q4hxn2b5c8d\"></car-3d>" }, "published_at": "…" },
@@ -96,7 +96,7 @@ After the payment the same request answers `202 Accepted` while the model is que
 
 ## Waiting: poll or webhook
 
-**Poll** `get_3d_model` / `GET /api/v1/3d/{id}` every **10–15 seconds**. The server re-reads the generator only when its last look is older than 15 seconds, so a tighter loop sees the same answer and wastes the rate limit. Stop on `ready` or `failed`. In a script, `car-image 3d get <id> --wait` and `car-image 3d create … --wait` do the waiting.
+**Poll** `get_3d_model` / `GET /api/v1/3d/{id}` every **10–15 seconds**. The server refreshes build progress at most once every 15 seconds. Polling more often returns the same progress and uses your rate limit. Stop on `ready` or `failed`. In a script, `car-image 3d get <id> --wait` and `car-image 3d create … --wait` do the waiting.
 
 **Webhook**: pass `webhook_url` on the call that returns the request (after the payment) and the API POSTs once when the model settles:
 
@@ -171,7 +171,7 @@ Never put the API key, or the hour-long signed URL, in a page. Publishing exists
 | 402 | The account has not paid for this vehicle in this color (`code: "model_3d_payment_required"`, `beta: true`, `price_cents: 500`, `currency: "usd"`, `checkout_url`). Nothing was started and nothing was charged. | **Stop and give the human `checkout_url` with the price ($5, beta).** They pay in the browser, which starts the build; when they say they have paid, call again with the same vehicle and color. Never pay, look for credits or retry on your own. |
 | 404 | Vehicle not in the catalog under that name, unknown vehicle id, a request id that is not the user's, or an unpublished public id. Nothing was charged. | Look the vehicle up (`resolve_vehicle`; the problem's `suggestions` carry ids) and create by `vehicle`; check the id. |
 | 409 | A file was asked for before `ready`, a failed model was asked to publish, or an `Idempotency-Key` retry overtook the first request. | Wait `Retry-After`, then poll `get_3d_model`. |
-| 503 | 3D generation is at its daily capacity (`code: model_3d_at_capacity`, `retry_after_seconds`) or cannot build right now (`model_3d_unavailable`). Nothing was charged and Checkout does not open; images are unaffected. | Tell the user when it resumes; do not loop. |
+| 503 | The daily 3D build limit is reached (`code: model_3d_at_capacity`, `retry_after_seconds`) or new builds are temporarily unavailable (`model_3d_unavailable`). Nothing was charged and Checkout does not open; images are unaffected. | Tell the user when it resumes; do not loop. |
 
 Every failure is `application/problem+json` with a `request_id`; keep it. The full table is in the `car-image` skill's [references/errors.md](../car-image/references/errors.md).
 

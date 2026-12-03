@@ -1,7 +1,7 @@
 interface:
   display_name: "Car Image API"
-  short_description: "Vehicle renders and catalog make logos"
-  default_prompt: "Look the vehicle up first. In ChatGPT call create_car_image_urls with its id to show the inline image card; reuse existing URLs and never render twice. In other hosts follow $car-image display instructions. Default to front-3-4 when no view is requested."
+  short_description: "Catalog vehicle images and make logos"
+  default_prompt: "Look the vehicle up first. In ChatGPT call create_car_image_urls with its id to show the inline image card; reuse existing URLs for repeat requests. In other hosts follow $car-image display instructions. Default to front-3-4 when no view is requested."
 dependencies:
   tools:
     - type: "mcp"

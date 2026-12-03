@@ -1,6 +1,6 @@
 ---
 name: car-image-urls
-description: Put a vehicle image into a web page, React component, app, email, Markdown file, PDF or slide deck using signed delivery URLs, so the browser loads the image directly, or share one as a link where a conversation cannot show a tool's image (a terminal such as Claude Code or Codex) or the person asks for a link. Use whenever the output is HTML, JSX, Markdown, CSS, an email template, a document or a spreadsheet rather than a picture shown in the chat; covers looking each vehicle up once and minting by its id, TTL and use caps, batching up to 50, inventory grids from a list of VINs, caching, alt text and expiry. Do not use to show a car in a chat app (car-image shows it inline with get_car_image), for downloading bytes in a script (car-image), or for finding which vehicle to render (vehicle-catalog).
+description: Put a vehicle image into a web page, React component, app, email, Markdown file, PDF or slide deck using signed delivery URLs, so the browser loads the image directly, or share one as a link where a conversation cannot show a tool's image (a terminal such as Claude Code or Codex) or the person asks for a link. Use whenever the output is HTML, JSX, Markdown, CSS, an email template, a document or a spreadsheet rather than a picture shown in the chat; covers looking each vehicle up once and minting by its id, TTL and use caps, batching up to 50, inventory grids from a list of VINs, caching, alt text and expiry. Do not use to show a car in a chat app (car-image shows it inline with get_car_image), for downloading bytes in a script (car-image), or for identifying the vehicle (vehicle-catalog).
 ---
 
 **ChatGPT image card:** For a requested image, after the free vehicle lookup, use `create_car_image_urls` with the returned `vehicle` id, `ttl_seconds: 604800`, `max_uses: 0`, and renewal off. ChatGPT displays the returned images in an inline card. Do not call `get_car_image` first or make another image call to fix display. Reuse an unexpired URL. If the card is unavailable, show the exact returned URL as a clickable link and state expiry. These ChatGPT instructions take precedence over the general chat examples below. Other hosts keep their own display workflow.
@@ -9,7 +9,7 @@ When no view is specified, use **Front three-quarter (facing left)**, `view=fron
 
 # Signed delivery URLs
 
-A signed URL is a self-contained link to one rendered vehicle image. The browser, email client or PDF reader loads it directly, with no sign-in. **A page gets a signed URL, or a copy of the file you serve yourself; it never calls the account API.**
+A signed URL is a self-contained link to one catalog vehicle image. The browser, email client or PDF reader loads it directly, with no sign-in. **A page gets a signed URL, or a copy of the file you serve yourself; it never calls the account API.**
 
 In a conversation, minting goes through the connected `create_car_image_urls` tool. In an application, minting is server code, which is the `car-image-sdk` skill's job; this skill covers what to ask for and how to use the URLs it returns.
 
@@ -141,7 +141,7 @@ A dealer page, a marketplace import, a fleet dashboard: the input is a spreadshe
 4. **Mint in batches of 50** with an `idempotency_key` per batch, so a retried import does not pay twice.
 5. **Store `url`, `expires_at` and the `vehicle_id` next to each row**, and re-mint by id before expiry. A page nobody rebuilds wants `renew: true`.
 
-Show the decoded trim, body and engine as text beside the image; the render represents the model, not that car on the lot.
+Show the decoded trim, body and engine as text beside the image; label the image as representative of the make, model and year.
 
 ### One fixed image: a hero, a card, a slide
 
@@ -159,8 +159,8 @@ Transparent PNG sits on any background, which is what you want in a document. Fo
 
 ## Getting the image right
 
-- **Transparent by default.** `format: "png"` has a real alpha channel, so the render drops onto any background without a box around it. Choose `webp` for smaller files with transparency, `jpg` only when the surface cannot do alpha, and `auto` for an `<img>` any browser will load: the URL negotiates WebP or PNG from each client's `Accept` header on every load.
-- **Ask for the box you will display**, up to the stored image's own size (a 1024 px square for older renders, up to 2560 px for new ones). With both `width` and `height` the image comes back exactly that size (`fit: "contain"`, the default, keeps the whole car and pads the rest; `"cover"` fills the box and crops). For a non-square slot add `trim: true` so the car fills it instead of floating in its frame, with `padding` (0–50 %) for breathing room. A 512 px render in a 256 px slot wastes bytes; a 256 px render in a 512 px slot looks soft, and nothing is upscaled past 1024. For retina, request 2× the CSS size.
+- **Transparent by default.** `format: "png"` has a real alpha channel, so the image drops onto any background without a box around it. Choose `webp` for smaller files with transparency, `jpg` only when the surface cannot do alpha, and `auto` for an `<img>` any browser will load: the URL negotiates WebP or PNG from each client's `Accept` header on every load.
+- **Ask for the box you will display**, up to the stored image's own size (a 1024 px square for older images, up to 2560 px for new ones). With both `width` and `height` the image comes back exactly that size (`fit: "contain"`, the default, keeps the whole car and pads the rest; `"cover"` fills the box and crops). For a non-square slot add `trim: true` so the car fills it instead of floating in its frame, with `padding` (0–50 %) for breathing room. A 512 px render in a 256 px slot wastes bytes; a 256 px render in a 512 px slot looks soft, and nothing is upscaled past 1024. For retina, request 2× the CSS size.
 - **Set `width` and `height` on the `<img>`** so the page does not reflow while it loads — the values you asked for, since that is exactly what comes back.
 - **Alt text describes the vehicle**: "2024 Porsche 911, side view, red". Not "car", not "image".
 - **Cache publicly.** Delivery URLs are safe to put behind a CDN for their TTL; that is the point of them.

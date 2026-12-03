@@ -2,14 +2,20 @@
 
 **Website: [carimage.dev](https://carimage.dev)**
 
-Studio-quality, transparent-background images of any vehicle, wherever your agent works. One repository, native packaging for each client, plus the vendor-neutral [Open Plugins](https://agent-plugins.org) manifest.
+Studio-quality catalog vehicle images with transparent backgrounds, wherever your agent works. One repository, native packaging for each client, plus the vendor-neutral [Open Plugins](https://agent-plugins.org) manifest.
 
-Any make, model and year from **1957 to 2027** — 1,612 makes and 42,387 models from the open [`@meterapp/vehicle-db`](https://github.com/MeterApp/vehicle-db) catalog, each make, model and year with its own page at [carimage.dev/cars](https://carimage.dev/cars?ref=plugin). Nine angles (default: Front three-quarter facing left, `view=front-3-4`, 35°), any paint color (15 named presets or any hex), PNG/WebP/JPG up to 2560 px (1024 px for older images), delivered at any width × height (`fit` contain, cover or inside), transparent or on a solid background, optionally trimmed to the car (or framed by a preset: consistent, tight, balanced) and grounded with a soft shadow. Plus free VIN decoding, stable vehicle ids, and textured 3D models (GLB, USDZ, FBX) of any vehicle in any paint.
+Any make, model and year from **1957 to 2027** — 1,612 makes and 42,387 models from the open [`@meterapp/vehicle-db`](https://github.com/MeterApp/vehicle-db) catalog, each make, model and year with its own page at [carimage.dev/cars](https://carimage.dev/cars?ref=plugin). Nine angles (default: Front three-quarter facing left, `view=front-3-4`, 35°), any paint color (15 named presets or any hex), PNG/WebP/JPG up to 2560 px (1024 px for older images), delivered at any width × height (`fit` contain, cover or inside), transparent or on a solid background, optionally trimmed to the car (or framed by a preset: consistent, tight, balanced) and grounded with a soft shadow. Plus free VIN decoding, stable vehicle ids, and textured 3D models (beta) in GLB, USDZ and FBX for any catalog vehicle and paint color.
 
 **Plans count vehicle images (one vehicle in one color from one angle, once a month, delivered as often as needed at any size) · Free 30 per account, then a one-time courtesy of 30 · Pro $99/mo 2,500 · Business $199/mo 10,000 · no overage · 3D models in beta: $5 per vehicle and color, paid once upfront, hosted for free · VIN decoding free · one-time Image Packs to self-host for good.**
 
 
 For vehicle images in chat, resolve the vehicle and call `get_car_image` with its id: the host shows the returned picture inline. Where a tool's image does not reach the person (a terminal such as Claude Code or Codex), call `create_car_image_urls` once instead (7-day TTL, unlimited uses, renewal off unless requested) and link the URL. Signed URLs are for pages, apps, emails and documents. Do not call both paid tools for one chat image.
+
+## Image availability
+
+Prepared views are ready to use in any paint color and supported size. Use `get_image_availability` with the vehicle id, view and color to check availability and quality for free. Omit `view` to check all nine angles.
+
+Car Image prepares other views on request. An image request for a view in the queue returns `409` with code `image_queued` and an estimated wait, typically about eight minutes for one image. The queued request counts nothing. Ask again after the indicated wait or use a signed URL that serves the image once it is ready.
 
 ## Install
 
@@ -72,7 +78,7 @@ or in a project:
 
 > "Add a red 2024 Porsche 911 side view to the hero section."
 
-Either way the agent makes two calls per car: a free lookup that turns what you said into the catalog's vehicle and its stable id, then the render by that id. The catalog files cars under its own names (that Miata is `mx-5`), so the lookup is what keeps a name from memory from missing a car the catalog carries.
+Either way the agent makes two calls per car: a free lookup that turns what you said into the catalog's vehicle and its stable id, then the image request by that id. The catalog files cars under its own names (that Miata is `mx-5`), so the lookup is what keeps a name from memory from missing a car the catalog carries.
 
 ### Keep it up to date
 
@@ -123,7 +129,7 @@ The plugin runs no local commands or hooks. Its MCP tools call two servers: `htt
 
 - Every vehicle is looked up before its image is requested, and a lookup that is ambiguous, or lands in another year than the one asked for, goes back to the human before anything is requested.
 - A `402` (`plan_image_limit` when the month's vehicle images are used up, `model_3d_payment_required` when a 3D model has not been paid for, `subscription_required_for_credits` when the balance is short for a quality upgrade, or `plan_vehicle_limit` on an account still on the credit meter) is a question for a human. Agents never buy anything or subscribe to, change or cancel a plan on their own.
-- Images are studio illustrations, not OEM photography. Never claim a specific trim or an individual listed vehicle is depicted exactly.
+- Catalog images are studio illustrations of a make, model and year. Describe them as representative images and avoid claims about exact trims, options or individual listings.
 - A signed URL is unguessable, not access-controlled. Treat it as public for its lifetime.
 - Confirm the count and the cost before a batch the user did not size, and before any 3D model (a beta at $5 each, paid upfront by the human in Stripe Checkout, unless the account already owns that vehicle in that color).
 
@@ -151,5 +157,3 @@ This repository is published from the Car Image API source. Please open an issue
 ## License
 
 MIT
-
-`get_image_availability` checks prepared/cached status and quality before you ask for an image: resolve the vehicle first, then pass its id, view and color (omit view for all nine). Prepared means stored and served at once. A view that is not prepared yet is put in the queue when it is asked for: the call answers `409` `image_queued` at once with an estimate of when it is ready (typically about 8 minutes for one image), nothing is counted, and the agent tells you the time and asks again later. The check is free and read-only; it reports `standard`, `enhanced`, `premium` or null plus upgrade state and the queue's wait for a view that is not prepared, and renders, queues and counts nothing.

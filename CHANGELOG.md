@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.35.4 — 2026-12-02
+
+- Clearer copy across the plugin listings, README and skills explains how to request catalog vehicle images, check which views are prepared, and order textured 3D models.
+
 ## 1.35.3 — 2026-12-02
 
 - The repository's guide for contributors moves from `AGENTS.md` to `CONTRIBUTING.md`, with the same rules. The Anthropic Directory now refuses `AGENTS.md`, `CLAUDE.md` and `.claude/rules` files in a plugin from an organization it has not verified, so every version since 1.34.8 was blocked from the directory. Nothing an install uses changes: no skill, tool, scope or sign-in change.
@@ -19,7 +23,7 @@
 
 ## 1.34.9 — 2026-11-24
 
-- `report_image` replaces `rate_image` on `?toolset=all` (twenty-two documented extras, forty-one tools in all): report a wrong image, a poorly drawn one or a vehicle the catalog lacks as one tracked report (`POST /api/v1/images/reports`), with its id, status and a page private to the account. car-image-mcp, the README and the feedback lines say so; the CLI's `car-image feedback report-image` (1.36.0) is the same report. No scope or sign-in change.
+- `report_image` replaces `rate_image` on `?toolset=all` (twenty-two documented extras, forty-one tools in all): report a wrong image, a poor-quality image or a vehicle the catalog lacks as one tracked report (`POST /api/v1/images/reports`), with its id, status and a page private to the account. car-image-mcp, the README and the feedback lines say so; the CLI's `car-image feedback report-image` (1.36.0) is the same report. No scope or sign-in change.
 
 ## 1.34.8 — 2026-11-17
 
@@ -116,11 +120,11 @@
 
 ## 1.27.2 — 2026-10-26
 
-- First images in any view: `car-image` and `car-image-mcp` say a vehicle's first image takes about 25 seconds when it is not the default front-3-4 (the front-3-4 is drawn first and that view from it), and that the front-3-4 is the view redrawn at enhanced quality in the background; a further view of a vehicle already drawn now takes about 15 seconds (drawn in the color asked for, its paint overlay made in the background). No tool, scope or sign-in change.
+- First images in any view: `car-image` and `car-image-mcp` say a vehicle's first image takes about 25 seconds when it is not the default front-3-4 (the front-3-4 is prepared first, followed by the requested view based on it), and that the front-3-4 is the view upgraded to enhanced quality in the background; a further view of a vehicle with an image already available now takes about 15 seconds (prepared in the requested color, with its paint overlay prepared in the background). No tool, scope or sign-in change.
 
 ## 1.27.1 — 2026-10-26
 
-- First images: `car-image`, `car-image-mcp` and `car-image-sdk` say a vehicle's first image (front-3-4, in a color) typically comes back in under 20 seconds at standard quality and that view is redrawn at enhanced quality in the background, usually within a day, at no charge (`image.upgraded` with `reason: "first_view"` on account webhooks); other new views take about 40 seconds and stay standard. No tool, scope or sign-in change.
+- First images: `car-image`, `car-image-mcp` and `car-image-sdk` say a vehicle's first image (front-3-4, in a color) typically comes back in under 20 seconds at standard quality and that view is upgraded to enhanced quality in the background, usually within a day, at no charge (`image.upgraded` with `reason: "first_view"` on account webhooks); other new views take about 40 seconds and stay standard. No tool, scope or sign-in change.
 
 ## 1.27.0 — 2026-10-25
 
@@ -314,7 +318,7 @@ VIN errors.
 
 The 3D models are built differently.
 
-- `car-3d`: a model is now an unremeshed mesh of about three million triangles with 4k textures and a normal map (`generator: "meshy-7.1"`), so the GLB is about 100 MB and the browser build about 30 MB, while the USDZ and FBX (about 25 MB) are converted from a decimated build of about 300,000 triangles with the same textures; the first model of a vehicle takes ten to twenty minutes, because its source views are rendered and waited for before the mesh is built, and another color one to two. The public JSON carries `front_theta`, the camera angle the car's front is at, which the `<car-3d>` element reads for its presets.
+- `car-3d`: a model is now an unremeshed mesh of about three million triangles with 4k textures and a normal map (`generator: "meshy-7.1"`), so the GLB is about 100 MB and the browser build about 30 MB, while the USDZ and FBX (about 25 MB) are converted from a decimated build of about 300,000 triangles with the same textures; the first model of a vehicle takes ten to twenty minutes, because its reference views are prepared before the mesh is built, and another color one to two. The public JSON carries `front_theta`, the camera angle the car's front is at, which the `<car-3d>` element reads for its presets.
 
 ## 1.7.1 — 2026-09-23
 

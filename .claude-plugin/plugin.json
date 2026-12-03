@@ -3,8 +3,8 @@
   "name": "car-image",
   "displayName": "Car Image API",
   "icon": ".claude-plugin/icon.png",
-  "version": "1.35.3",
-  "description": "Studio-quality, transparent-background vehicle images for any project. Show any make, model and year in 9 views and any paint color, create signed URLs a browser can load without a key, decode VINs for free, or build a 3D model of any vehicle.",
+  "version": "1.35.4",
+  "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
   "author": {
     "name": "Meter",
     "email": "jonathan@carimage.dev",
@@ -21,7 +21,7 @@
     "car",
     "vehicle",
     "image",
-    "render",
+    "catalog",
     "automotive",
     "mcp",
     "png",
@@ -33,7 +33,7 @@
       "url": "https://carimage.dev/api/mcp?toolset=all",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.35.3",
+        "X-CarImage-Plugin-Version": "1.35.4",
         "X-CarImage-Plugin-Channel": "mcp-json"
       }
     },
@@ -42,7 +42,7 @@
       "url": "https://carimage.dev/api/mcp/catalog",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.35.3",
+        "X-CarImage-Plugin-Version": "1.35.4",
         "X-CarImage-Plugin-Channel": "mcp-json"
       }
     }

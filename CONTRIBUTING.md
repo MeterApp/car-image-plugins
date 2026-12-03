@@ -46,7 +46,7 @@ nested plugin directory, which is why one repository serves all four channels.
   image. One-time Image Packs may be self-hosted for
   good. Accounts that paid before 2026-10-25 keep the credit meter (1 credit
   per image or logo delivery) until the cutover date in their notice. 9 views, any paint color
-  (15 named presets or any hex), PNG/WebP/JPG up to 2560 px (1024 px for older renders); stable vehicle
+  (15 named presets or any hex), PNG/WebP/JPG up to 2560 px (1024 px for older images); stable vehicle
   ids (`veh_…`); VIN decoding free. Prices, plans, allowances and credit
   values change only with a human decision.
 - **Every `carimage.dev` link carries `?ref=`.** npm and GitHub strip referrers
@@ -56,12 +56,11 @@ nested plugin directory, which is why one repository serves all four channels.
   exempt — callers concatenate those. The validator enforces it.
 - **Never link the private server repository.** It 404s for everyone outside the
   org. Link `/docs`, the open catalog, or `support@carimage.dev`.
-- **Look up, then render.** Every skill that names a vehicle sends the agent to
-  a lookup first (`resolve_vehicle`, `search_vehicles` or `decode_vin`, all
-  free) and renders by the `vehicle` id it returns. The catalog files cars
-  under its own names, so an example that renders a make and model typed from
-  memory teaches a `404`. `car-image` and `vehicle-catalog` carry the workflow;
-  the others point at it and show `vehicle` where an agent makes the call.
+- **Look up, then request the image.** Look up the vehicle with
+  `resolve_vehicle`, `search_vehicles` or `decode_vin` for free. Request its
+  image with the returned `vehicle` id to use the catalog's naming.
+  `car-image` and `vehicle-catalog` explain the workflow. Other skills point
+  to them and use `vehicle` in their examples.
 - **Write for the conversation as well as the codebase.** A chat host loads one
   skill and has no terminal: say which tool shows the result to a person, what
   to tell them, what it costs and when to ask first.
@@ -106,15 +105,16 @@ nested plugin directory, which is why one repository serves all four channels.
 
 - A `402` is a question for a human. Nothing here may tell an agent to buy
   anything, change a plan, or touch billing on its own.
-- Images are studio illustrations, not OEM photography. No skill may
-  suggest claiming a specific trim or an individual listed vehicle is depicted.
+- Catalog images are studio illustrations of a make, model and year. Describe
+  them as representative images and avoid claims about exact trims or
+  individual listings.
 - A signed delivery URL is unguessable, not access-controlled. Never describe
   one as private or as a security boundary.
 - Batches cost real money. Skills must tell the agent to confirm the count and
-  the cost before rendering a batch the user did not size.
+  the cost before requesting a batch the user did not size.
 - A lookup that is ambiguous, or that answers in another year than the one
-  asked for, is a question for the human before anything is rendered. No skill
-  may tell an agent to render the nearest vehicle and mention it afterwards.
+  asked for, is a question for the human before requesting the image. Ask
+  the human to confirm an alternative before requesting its image.
 
 ## Validation
 

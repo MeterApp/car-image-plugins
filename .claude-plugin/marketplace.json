@@ -11,7 +11,7 @@
     {
       "name": "car-image",
       "source": "./",
-      "description": "Studio-quality, transparent-background vehicle images for any conversation or project. Seven skills plus the hosted MCP server: look a vehicle up by name or VIN, show any make, model and year in 9 views and any paint color, create signed URLs a browser can load without a key, and build 3D models.",
+      "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
       "category": "productivity"
     }
   ]

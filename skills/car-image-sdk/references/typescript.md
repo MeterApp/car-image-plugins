@@ -22,7 +22,7 @@ On a server, the client finds the key from your secret store, set by whoever run
 | `getImageUrl(params, options?)` | One signed delivery URL | 1 vehicle image a month |
 | `getMakeLogo({ make, …transforms }, options?)` | `ImageResult` for a catalog make logo; no signed URL mode | 1 vehicle image a month |
 | `createImageUrls(images, { ttlSeconds, maxUses, renew, renewDays, idempotencyKey }?)` | `data[]` of `{ id, url, expires_at, max_uses, renews_until, … }` — 1 to 50 images; `renew: true` keeps a URL alive past the TTL (email, CMS, PDFs); an `Idempotency-Key` (generated unless `idempotencyKey` is given) makes a retry replay instead of re-bill | 1 vehicle image a month per image; loads and renewals included |
-| `resolve(query, options?)` | The lookup to make before rendering a name someone typed: `data.params` (with `vehicle_id`, the id to render by), `candidates`, `confidence` (`"high"`, `"medium"` or `"low"`) and `extracted` (what the phrase said; compare its `year` with `params.year`) | free |
+| `resolve(query, options?)` | Look up the vehicle by name before requesting an image: `data.params` (with `vehicle_id`, the id for the image request), `candidates`, `confidence` (`"high"`, `"medium"` or `"low"`) and `extracted` (what the phrase said; compare its `year` with `params.year`) | free |
 | `searchVehicles(query, options?)` | Canonical makes, models, available years and a vehicle id per year | free |
 | `checkVehicles(entries, { batchSize?, onProgress? }?)` | Which of a list the catalog carries: `data.summary` counts and `data.results` in order, each `match` (`vehicle.id`), `suggestion` (`suggestions`), `miss` or `invalid` (`error`); any length, 2,000 per request | free |
 | `vehicles(filter?, options?)` | Years, or makes for a year, or models for a year and make (with ids) | free |
@@ -51,7 +51,7 @@ import { CarImageError } from "@meterapp/car-image-sdk";
 
 `CarImageError` exposes `status`, `title`, `detail`, `requestId` and the raw RFC 9457 problem document. Everything else throws normally (network failures, aborts).
 
-Built-in retry: `429` and `503` with full jitter, honoring `Retry-After`; a `Retry-After` longer than `maxRetryDelayMs` (30 s) is not retried and throws with `retryAfterSeconds` (a `503` `generation_at_capacity` resumes at midnight UTC). **`402` is never retried.** Do not wrap calls in your own retry loop — you would fight the built-in backoff and risk re-billing.
+Built-in retry: `429` and `503` with full jitter, honoring `Retry-After`; a `Retry-After` longer than `maxRetryDelayMs` (30 s) is not retried and throws with `retryAfterSeconds` (after a `503` `generation_at_capacity`, preparation of new views resumes at midnight UTC). **`402` is never retried.** Do not wrap calls in your own retry loop — you would fight the built-in backoff and risk re-billing.
 
 `createImageUrls` validates the batch locally and throws `RangeError` for an empty array or more than 50 images, before spending anything.
 
@@ -142,7 +142,7 @@ never buy anything.
 
 SDK: `client.getMakeLogo({ make: "toyota", width: 256, trim: true })` returns bytes and billing metadata.
 
-Generated logos can be inaccurate; inspect before use. Logos are third-party trademarks,
+Inspect each logo for accuracy before use. Logos are third-party trademarks,
 for referential display only; no license is granted and they sit outside every
 VehiclesDB indemnity. [Logo docs](https://carimage.dev/docs/logos?ref=plugin)
 · [API terms](https://carimage.dev/terms?ref=plugin#logos).
