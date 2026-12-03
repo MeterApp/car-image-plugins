@@ -1,0 +1,31 @@
+{
+  "name": "car-image",
+  "displayName": "Car Image API",
+  "icon": ".claude-plugin/icon.png",
+  "version": "1.36.1",
+  "description": "Look up vehicles by make, model and year, compare catalog matches, and see existing images from public vehicle pages.",
+  "author": {
+    "name": "Meter",
+    "email": "jonathan@carimage.dev",
+    "url": "https://meterapp.co"
+  },
+  "homepage": "https://carimage.dev/cars?ref=plugin",
+  "repository": "https://github.com/MeterApp/car-image-plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://carimage.dev/privacy?ref=plugin",
+  "termsOfServiceUrl": "https://carimage.dev/terms?ref=plugin",
+  "supportUrl": "https://carimage.dev/help?ref=plugin",
+  "documentationUrl": "https://carimage.dev/docs/vehicles?ref=plugin",
+  "keywords": ["vehicle-catalog", "vehicle-lookup", "catalog-previews"],
+  "mcpServers": {
+    "car-image-catalog": {
+      "type": "http",
+      "url": "https://carimage.dev/api/mcp/catalog?profile=published-previews",
+      "headers": {
+        "X-CarImage-Integration": "plugin",
+        "X-CarImage-Plugin-Version": "1.36.1",
+        "X-CarImage-Plugin-Channel": "claude-code"
+      }
+    }
+  }
+}
