@@ -21,6 +21,8 @@ Car Image prepares other views on request. An image request for a view in the qu
 
 ### Claude Code
 
+This marketplace installs the [Claude package](claude/README.md) with six vehicle-image skills.
+
 In one step:
 
 ```text
@@ -91,7 +93,7 @@ The CLI, [`@meterapp/car-image`](https://www.npmjs.com/package/@meterapp/car-ima
 
 ## What you get
 
-Seven skills and two hosted MCP servers: the catalog server, which needs no account, and the account server.
+The root package has seven skills. The [Claude package](claude/README.md) has six vehicle-image skills. Each package connects to the free catalog server and an account server.
 
 | Skill | Job |
 | --- | --- |
@@ -145,6 +147,7 @@ CLI: `car-image pricing`, `car-image support "question" [--report-gap]`, `car-im
 
 ```bash
 claude plugin validate . --strict
+claude plugin validate ./claude --strict
 codex plugin marketplace add . --json
 ```
 

@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "car-image",
-      "source": "./",
-      "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
+      "source": "./claude",
+      "description": "Show studio-quality vehicle images with transparent backgrounds. Look vehicles up by name or VIN, choose angles and paint colors, and share signed image links.",
       "category": "productivity"
     }
   ]

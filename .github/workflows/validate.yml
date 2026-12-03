@@ -35,7 +35,13 @@ jobs:
         run: |
           npm install --global @anthropic-ai/claude-code
           claude plugin validate . --strict
-          claude plugin validate .claude-plugin/plugin.json --strict
+          claude plugin validate ./claude --strict
+          claude plugin validate ./claude/.claude-plugin/plugin.json --strict
+          claude_validation_dir="$(mktemp -d)"
+          export CLAUDE_CONFIG_DIR="$claude_validation_dir"
+          claude plugin marketplace add "$PWD"
+          claude plugin install car-image@meterapp
+          claude plugin details car-image
 
       - name: Codex installs the plugin by name
         run: |
@@ -50,6 +56,6 @@ jobs:
       - name: The skills CLI discovers every skill
         run: |
           npx -y skills@latest add . --list 2>&1 | tee /tmp/skills.txt
-          for skill in car-image car-image-urls vehicle-catalog car-image-sdk car-image-mcp; do
+          for skill in car-image car-image-urls vehicle-catalog car-image-sdk car-image-mcp car-image-support car-3d; do
             grep -q "$skill" /tmp/skills.txt || { echo "missing skill: $skill" >&2; exit 1; }
           done

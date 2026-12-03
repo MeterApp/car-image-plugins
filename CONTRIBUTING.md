@@ -1,7 +1,6 @@
 # Contributing — the Car Image cross-agent plugin
 
-One plugin, packaged natively for Claude Code, Codex and Cursor, plus the
-vendor-neutral Open Plugins manifest. This directory is the source of truth and
+Car Image ships native packages for Claude Code, Codex, Cursor and Open Plugins. This directory is the source of truth and
 is published verbatim to the public `MeterApp/car-image-plugins` repository,
 where these files sit at the repository root. Everything here is customer- and
 agent-visible.
@@ -11,16 +10,19 @@ agent-visible.
 | Path | Consumed by |
 | --- | --- |
 | `.claude-plugin/marketplace.json` | `/plugin marketplace add MeterApp/car-image-plugins` |
-| `.claude-plugin/plugin.json` | `/plugin install car-image@meterapp`; also the Anthropic Directory listing (privacy, terms and support URLs) and Claude Code's copy of the MCP servers, identical to `.mcp.json` |
+| `claude/.claude-plugin/plugin.json` | `/plugin install car-image@meterapp`, and the Anthropic Directory listing (privacy, terms and support URLs) |
+| `claude/skills/` | Claude vehicle-image skills |
 | `.agents/plugins/marketplace.json` | `codex plugin marketplace add MeterApp/car-image-plugins` |
 | `.codex-plugin/plugin.json` | `codex plugin add car-image@meterapp` (also the directory listing) |
 | `.cursor-plugin/plugin.json` | Cursor |
 | `.plugin/plugin.json` | Open Plugins, and anything else that reads the portable schema |
-| `.mcp.json` | Every client — the hosted server with client-managed OAuth |
-| `skills/` | All of the above, and `npx skills add MeterApp/car-image-plugins` |
+| `.mcp.json` | Hosted MCP servers for Codex, Cursor and Open Plugins |
+| `skills/` | Codex, Cursor, Open Plugins and `npx skills add MeterApp/car-image-plugins` |
 
-The marketplace `source` is `"./"`: the repository *is* the plugin. There is no
-nested plugin directory, which is why one repository serves all four channels.
+The Claude marketplace installs `./claude`. Its manifest selects the
+vehicle-images profile on both hosted servers. The other packages install
+from the repository root. For the Anthropic Directory, use the `claude/`
+directory as the plugin root.
 
 ## Rules
 
@@ -76,9 +78,8 @@ nested plugin directory, which is why one repository serves all four channels.
   the `X-CarImage-*` attribution headers, nothing else: no plugin settings,
   no key or `Authorization` header, no `${...}` expansion, no `env` block.
   The host discovers OAuth from the server's 401 challenge, signs the person
-  in with the browser and manages the token. The Claude manifest's
-  `mcpServers` equal `.mcp.json` exactly. Nothing here contains a literal key
-  or puts one in a URL or browser code.
+  in with the browser and manages the token. Claude and the other packages use host-managed OAuth. Keep keys in
+  server-side applications and CI.
 - **No file shows a credential being read, not even an example or a denial.**
   The Anthropic Directory holds a plugin for review ("Uses a credential from
   the user's machine") when any shipped text looks like it reads a key from
@@ -120,7 +121,7 @@ nested plugin directory, which is why one repository serves all four channels.
 
 ```bash
 claude plugin validate . --strict
-claude plugin validate .claude-plugin/plugin.json --strict
+claude plugin validate ./claude --strict
 CODEX_HOME="$(mktemp -d)" codex plugin marketplace add . --json
 npx -y skills@latest add . --list
 ```

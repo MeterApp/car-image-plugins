@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.36.0 — 2026-12-02
+
+- Claude installs a dedicated vehicle-image package from the same marketplace listing. Catalog lookup, previews, signed image links, and account image tools remain available.
+
 ## 1.35.4 — 2026-12-02
 
 - Clearer copy across the plugin listings, README and skills explains how to request catalog vehicle images, check which views are prepared, and order textured 3D models.

@@ -1,6 +1,6 @@
 {
   "name": "car-image",
-  "version": "1.35.4",
+  "version": "1.36.0",
   "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
   "author": {
     "name": "Meter",
@@ -39,8 +39,8 @@
       "Add vehicle images to a comparison page for a 2023 Toyota RAV4, Honda CR-V and Mazda CX-5."
     ],
     "brandColor": "#CE3600",
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./claude/.claude-plugin/icon.png",
+    "logo": "./claude/.claude-plugin/icon.png",
     "supportURL": "https://carimage.dev/help?ref=plugin",
     "privacyPolicyURL": "https://carimage.dev/privacy?ref=plugin",
     "termsOfServiceURL": "https://carimage.dev/terms?ref=plugin"
