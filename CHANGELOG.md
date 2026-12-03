@@ -102,7 +102,7 @@
 
 ## 1.31.1 — 2026-10-30
 
-- Wording: the `car-image` and `car-image-support` descriptions say a plan counts vehicle images, with no mention of the new-view allowance removed in 1.29.0, and the `generation_paused` guidance in `car-image` tells the user that views not prepared yet will be available again shortly. No tool, scope or sign-in change.
+- Wording: the `car-image` and `car-image-support` descriptions say a plan counts vehicle images, with no mention of the new-view allowance removed in 1.29.0, and the `image_preparation_paused` guidance in `car-image` tells the user that views not prepared yet will be available again shortly. No tool, scope or sign-in change.
 
 ## 1.31.0 — 2026-10-29
 
@@ -152,7 +152,7 @@
 
 ## 1.22.0 — 2026-10-19
 
-- Errors: reaching the daily render capacity is now a `503` with `Retry-After` until midnight UTC (`code: generation_at_capacity`), not a `502`; a `502` is always a failed, refunded render. `car-image` and its error reference tell them apart, and SDK 1.28.0 does not retry a `Retry-After` longer than `maxRetryDelayMs`.
+- Errors: reaching the daily render capacity is now a `503` with `Retry-After` until midnight UTC (`code: image_preparation_at_capacity`), not a `502`; a `502` is always a failed, refunded render. `car-image` and its error reference tell them apart, and SDK 1.28.0 does not retry a `Retry-After` longer than `maxRetryDelayMs`.
 - Organizations: `get_account` reports `data.organization` (the organization the connection acts for, with your role), and `list_members` (with `?toolset=all`, free, read only) lists its members and teams. `car-image-mcp` counts twenty extra tools on `all`, thirty-nine in total. The stdio server needs SDK 1.27.0 / CLI 1.20.0.
 - The README opens with a link to the product site, carimage.dev.
 
@@ -300,7 +300,7 @@ Look the vehicle up, then render it by id.
 
 ## 1.9.0 — 2026-09-28
 
-- Document the prompt-generated make logo REST API and SDK method: one credit per delivery, with trademark and indemnity exclusions.
+- Document the illustrated make logo REST API and SDK method: one credit per delivery, with trademark and indemnity exclusions.
 
 ## 1.8.0 — 2026-09-26
 
@@ -322,7 +322,7 @@ VIN errors.
 
 The 3D models are built differently.
 
-- `car-3d`: a model is now an unremeshed mesh of about three million triangles with 4k textures and a normal map (`generator: "meshy-7.1"`), so the GLB is about 100 MB and the browser build about 30 MB, while the USDZ and FBX (about 25 MB) are converted from a decimated build of about 300,000 triangles with the same textures; the first model of a vehicle takes ten to twenty minutes, because its reference views are prepared before the mesh is built, and another color one to two. The public JSON carries `front_theta`, the camera angle the car's front is at, which the `<car-3d>` element reads for its presets.
+- `car-3d`: a model is now an unremeshed mesh of about three million triangles with 4k textures and a normal map, so the GLB is about 100 MB and the browser build about 30 MB, while the USDZ and FBX (about 25 MB) are converted from a decimated build of about 300,000 triangles with the same textures; the first model of a vehicle takes ten to twenty minutes, because its reference views are prepared before the mesh is built, and another color one to two. The public JSON carries `front_theta`, the camera angle the car's front is at, which the `<car-3d>` element reads for its presets.
 
 ## 1.7.1 — 2026-09-23
 
@@ -350,8 +350,8 @@ Repricing: $1 buys 100 credits, a 3D model costs 100.
 
 Plans: the license and a monthly allowance, with credits as the meter.
 
-- **Plans.** Car Image API is sold as a plan that carries the commercial license to the renders while it is active: Free ($0; 100 credits once at signup; evaluation and personal projects; up to 100 distinct vehicles a month), Pro ($29/month or $290/year; 25,000 credits a month; 2,500 distinct vehicles a month), Business ($99/month or $990/year; 150,000 credits a month; 15,000 vehicles; 600 requests a minute per key) and Enterprise (custom; no vehicle cap; export or self-hosting by written agreement). Beyond the allowance every paid plan pays $1 per 1,000 credits; purchased credits never expire, included credits reset monthly. Every image is still 1 credit, cached or generated, and a 3D model is still 1,000 once per vehicle and color. `car-image`, `car-image-sdk`, the README and `AGENTS.md` state the plans wherever they quoted the price.
-- **New answers to know.** `402` with `code: "plan_vehicle_limit"` (`Plan limit reached`: the request named more new distinct vehicles than the plan's monthly cap allows; `plan`, `vehicles_this_month`, `vehicles_per_month`, `requested`), `403` `account_suspended` and `origin_not_allowed` (a signed URL loaded from a site the key's allowed origins do not list), `429` `account_rate_limited` (the per-account limit across every key) and `account_generation_cap` (the account used its plan's share of today's render budget; cached images keep serving, resets at midnight UTC). `car-image`, `car-image-mcp`, `car-image-sdk` and `car-image-urls` say what to do with each; rate limits are per plan (120 a minute per key on Free and Pro, 600 on Business, 1,200 on Enterprise).
+- **Plans.** Car Image API is sold as a plan that carries the commercial license to the renders while it is active: Free ($0; 100 credits once at signup; evaluation and personal projects; up to 100 distinct vehicles a month), Pro ($29/month or $290/year; 25,000 credits a month; 2,500 distinct vehicles a month), Business ($99/month or $990/year; 150,000 credits a month; 15,000 vehicles; 600 requests a minute per key) and Enterprise (custom; no vehicle cap; export or self-hosting by written agreement). Beyond the allowance every paid plan pays $1 per 1,000 credits; purchased credits never expire, included credits reset monthly. Every image is still 1 credit, served from storage or newly prepared, and a 3D model is still 1,000 once per vehicle and color. `car-image`, `car-image-sdk`, the README and `AGENTS.md` state the plans wherever they quoted the price.
+- **New answers to know.** `402` with `code: "plan_vehicle_limit"` (`Plan limit reached`: the request named more new distinct vehicles than the plan's monthly cap allows; `plan`, `vehicles_this_month`, `vehicles_per_month`, `requested`), `403` `account_suspended` and `origin_not_allowed` (a signed URL loaded from a site the key's allowed origins do not list), `429` `account_rate_limited` (the per-account limit across every key) and `account_image_capacity` (the account used its plan's share of today's render budget; cached images keep serving, resets at midnight UTC). `car-image`, `car-image-mcp`, `car-image-sdk` and `car-image-urls` say what to do with each; rate limits are per plan (120 a minute per key on Free and Pro, 600 on Business, 1,200 on Enterprise).
 - **Agents never touch a plan.** A `402` of either kind is a question for the human; no skill lets an agent subscribe to, change or cancel a plan, the same rule as buying credits.
 - `car-image`: the description no longer offers datasets as a use case; the license does not allow building one.
 - `car-image-sdk`: SDK 1.7.0 (`PublicPlan`, `AccountPlanInfo`, `pricing.plans` on `options()`, `data.plan` on `account()`) and CLI 1.6.0 (`car-image options` prints the plans).

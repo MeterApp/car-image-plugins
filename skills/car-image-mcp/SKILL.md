@@ -186,7 +186,7 @@ A `401` with `WWW-Authenticate: Bearer realm="Car Image API", resource_metadata=
 
 **A tool answers 409 `image_queued`.** Expected, not a failure and not a connection problem: the view is not prepared yet and is in the queue, and nothing was counted or charged. Tell the person when to expect it (`eta.estimated_ready_at`; typically about 8 minutes for one image, about 25 for a view other than front-3-4 of a vehicle with no image yet; an estimate) and make the same call again after `retry_after_seconds`. Do not loop, raise a timeout or switch to another vehicle or view. The section below has the whole procedure.
 
-**A tool returns 429.** The per-key limit is 120 requests per minute on Free and Pro, 600 on Business and 1,200 on Enterprise, and every account also has a limit across all its keys (`code: "account_rate_limited"`). Wait the `Retry-After` seconds. If a batch job triggers this repeatedly, lower its concurrency. A 429 with `code: "account_generation_cap"` is different: the account reached its daily limit for preparing new views. Prepared views stay available. Preparation resumes at midnight UTC.
+**A tool returns 429.** The per-key limit is 120 requests per minute on Free and Pro, 600 on Business and 1,200 on Enterprise, and every account also has a limit across all its keys (`code: "account_rate_limited"`). Wait the `Retry-After` seconds. If a batch job triggers this repeatedly, lower its concurrency. A 429 with `code: "account_image_capacity"` is different: the account reached its daily limit for preparing new views. Prepared views stay available. Preparation resumes at midnight UTC.
 
 ## An image that is not prepared yet is queued
 
@@ -198,7 +198,7 @@ Car Image prepares other views on request. `get_car_image` answers at once with 
 - **Signed URLs still come back.** `create_car_image_urls` returns every URL and lists the images that are not prepared under `queue.images` (`index`, `queued_at`, `eta`). Such a URL answers `409` `image_queued` until its image is prepared, stays valid, and serves it after. Give the person the URL and the time to expect it.
 - **For code, two ways to be told instead of asking again:** the account's webhook endpoints receive a signed `image.ready` event, and `notify=email` on `GET /api/v1/images/car` (`"notify": "email"` in a `POST /api/v1/image-urls` body) emails the address on the account once when what the request queued is ready.
 
-Once prepared, a view is stored and every color and size of it is served from storage. An account may queue as many views a day as its plan may start new images; past that the answer is `429` with `code: "generation_rate_limited"`.
+Once prepared, a view is stored and every color and size of it is served from storage. An account may queue as many views a day as its plan may start new images; past that the answer is `429` with `code: "image_preparation_rate_limited"`.
 
 ## Keeping the key safe
 

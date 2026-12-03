@@ -51,7 +51,7 @@ import { CarImageError } from "@meterapp/car-image-sdk";
 
 `CarImageError` exposes `status`, `title`, `detail`, `requestId` and the raw RFC 9457 problem document. Everything else throws normally (network failures, aborts).
 
-Built-in retry: `429` and `503` with full jitter, honoring `Retry-After`; a `Retry-After` longer than `maxRetryDelayMs` (30 s) is not retried and throws with `retryAfterSeconds` (after a `503` `generation_at_capacity`, preparation of new views resumes at midnight UTC). **`402` is never retried.** Do not wrap calls in your own retry loop — you would fight the built-in backoff and risk re-billing.
+Built-in retry: `429` and `503` with full jitter, honoring `Retry-After`; a `Retry-After` longer than `maxRetryDelayMs` (30 s) is not retried and throws with `retryAfterSeconds` (after a `503` `image_preparation_at_capacity`, preparation of new views resumes at midnight UTC). **`402` is never retried.** Do not wrap calls in your own retry loop — you would fight the built-in backoff and risk re-billing.
 
 `createImageUrls` validates the batch locally and throws `RangeError` for an empty array or more than 50 images, before spending anything.
 
