@@ -139,15 +139,20 @@ A dealer page, a marketplace import, a fleet dashboard: the input is a spreadshe
 2. **Deduplicate by vehicle id.** Forty Camrys of one model year are one image. The cost is distinct vehicles × views × paints, not rows.
 3. **Say the count, and get a yes.** "212 rows, 37 distinct vehicles, one view each: 37 vehicle images of this month's allowance." For a large list, `POST /api/v1/images/availability` (free, up to 200 image objects a call, REST or the SDK; there is no MCP tool for it) says which views are prepared and whether the batch fits the month.
 4. **Mint in batches of 50** with an `idempotency_key` per batch, so a retried import does not pay twice.
-5. **Store `url`, `expires_at` and the `vehicle_id` next to each row**, and re-mint by id before expiry. A page nobody rebuilds wants `renew: true`.
+5. **For pages that stay up, store hosted URLs instead.** In the project's code, call `POST /api/v1/hosted-urls` with the key (free, up to 100 image objects a call, the same fields) and store each `url` with the `vehicle_id` next to its row: it never expires, so there is nothing to re-mint. Never download the images to host them in the project or on the customer's own storage or CDN.
 
 Show the decoded trim, body and engine as text beside the image; label the image as representative of the make, model and year.
 
-### One fixed image: a hero, a card, a slide
+### Images in a site or app: store hosted URLs, never the files
 
-When the image never changes, a signed URL that expires is more machinery than the job needs. Save the file once and serve it from the project's own assets: mint one URL with `create_car_image_urls` (for example `vehicle: "veh_78qtwrgh37bkr"`, `view: "front-3-4"`, `color: "red"`, `width: 1024`, `height: 576`, `trim: true`, `padding: 6`, `format: "webp"`), then save the file that URL serves into the project's assets, for example as `public/hero-911.webp`. The URL itself is the only thing the download needs.
+Do not download images to serve them from the project's assets, its storage or its CDN. Store the image's **hosted URL** instead: it never expires, loads from the Car Image CDN as WebP or PNG at the width asked for, holds no key, and makes no API call when a page loads. When the render is improved or corrected, the same URL shows the new one; a saved file never does.
 
-One vehicle image, no expiry to track, no request at page load. Keeping copies on your own servers or CDN to serve your own product is part of a paid plan's license, for as long as the plan is active (within 30 days after it ends, stored copies are deleted; an Image Pack's images may be kept for good); the Free plan is for evaluation and personal projects, and a standalone library or bulk export needs a written agreement. `search_help` has the terms when the user asks (the `car-image-support` skill). Use signed URLs when the set of vehicles is open-ended: a catalog, a search result, a listing feed.
+- **A fixed image** (a hero, a card, a slide): call `POST /api/v1/hosted-urls` once with the project's key, for example `{"vehicle": "veh_78qtwrgh37bkr", "view": "front-3-4", "color": "red", "width": 1024, "height": 576, "trim": true, "padding": 6, "format": "auto"}`, and put the returned `data.url` in the code as the `src`. Creating it is free and asking again returns the same URL.
+- **A catalog or inventory**: the same call with `{"images": [...]}`, up to 100 a call, once per vehicle when it enters the catalog; store each `url` in a column beside the vehicle.
+- **No call at all**: sign the same URLs on the server with the key's signing secret, `carImageUrl` from `@meterapp/car-image-sdk` (the React `<CarImage>` server component does it too).
+- **The user picks the car** (a configurator, a quote form): the browser searches `GET /api/v1/vehicles?q=` (free, no key) and asks the project's own server for the chosen car's URL, which the server signs. The key and the signing secret never reach the browser.
+
+Each image counts as one vehicle image the first time it loads in a calendar month, however many people see it; every other load is free. Rotating the key's signing secret or revoking the key ends its URLs. Files are only for print, an offline app bundle or a document; an Image Pack is for a set the customer hosts forever. `search_help` has the terms when the user asks (the `car-image-support` skill). Guide: https://carimage.dev/docs/guides/hosted-urls?ref=plugin
 
 ### Markdown and email
 

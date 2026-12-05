@@ -37,6 +37,10 @@ const image = await client.getImage({ vehicle: data.params.vehicle_id, view: "si
 
 `searchVehicles` lists ids per model year; `decodeVin` is free and returns `data.vehicle.id`. For a whole catalog, `checkVehicles(entries)` checks records for free, splitting at 2,000 per request. Store only `match` ids; send `suggestion` entries to a human, and skip `miss` and `invalid` entries until corrected.
 
+## Showing images in a site or app
+
+`getImage` returns bytes: use it for files the product itself needs (print, an offline bundle). For images in pages, never download them to host on the project's own storage or CDN; store a **hosted URL** per image instead. `carImageUrl(params, { keyId, signingSecret })` signs it on the server with no API call (`POST /api/v1/hosted-urls` returns the same URL, free, up to 100 a call); it never expires, loads from the Car Image CDN with no key in the page, and counts the image once per calendar month on its first load. The React `<CarImage>` server component (`@meterapp/car-image-sdk/react`) does the same. Keep the signing secret on the server. [Hosted URLs guide](https://carimage.dev/docs/guides/hosted-urls?ref=plugin).
+
 ## Plain HTTP
 
 Use the language's built-in HTTP client when there is no SDK dependency. These are request specifications for server-side application code, not shell commands. Resolve the name first:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.36.1 — 2026-12-05
+
+- Images in a site or app are shown through hosted URLs, not downloaded files. The `car-image-urls` skill stores one hosted URL per image (`POST /api/v1/hosted-urls`, free, never expires, served from the Car Image CDN, or signed on the server with the SDK's `carImageUrl` and no call at all) for a catalog import and for a fixed hero or card, instead of saving the file into the project or re-creating signed URLs before they expire. Files stay for print, offline bundles and Image Packs. No tool, scope or sign-in change.
+
 ## 1.36.0 — 2026-12-02
 
 - Claude installs a dedicated vehicle-image package from the same marketplace listing. Catalog lookup, previews, signed image links, and account image tools remain available.
