@@ -3,7 +3,7 @@
   "name": "car-image",
   "displayName": "Car Image API",
   "icon": ".claude-plugin/icon.png",
-  "version": "1.36.1",
+  "version": "1.36.2",
   "description": "Show studio-quality vehicle images with transparent backgrounds. Look vehicles up by name or VIN, choose angles and paint colors, and share signed image links.",
   "author": {
     "name": "Meter",
@@ -33,7 +33,7 @@
       "url": "https://carimage.dev/api/mcp?profile=vehicle-images",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.36.1",
+        "X-CarImage-Plugin-Version": "1.36.2",
         "X-CarImage-Plugin-Channel": "claude-code"
       }
     },
@@ -42,7 +42,7 @@
       "url": "https://carimage.dev/api/mcp/catalog?profile=vehicle-images",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.36.1",
+        "X-CarImage-Plugin-Version": "1.36.2",
         "X-CarImage-Plugin-Channel": "claude-code"
       }
     }
