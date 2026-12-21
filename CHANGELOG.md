@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.37.0 — 2026-12-20
+
+- Google Antigravity installs the plugin natively: `agy plugin install https://github.com/MeterApp/car-image-plugins` reads the new `.antigravity-plugin/plugin.json` (listing name, description, logo and suggested prompts) and connects the same two hosted servers from `mcp_config.json`, signing in with the browser on the first account tool call. The `car-image` and `car-image-mcp` skills keep their detail in linked reference files, so each skill body loads whole in every host. No tool, scope or price change.
+
 ## 1.36.2 — 2026-12-08
 
 - New free, read-only MCP tool `get_image_landmarks` on the full toolset (43 tools): for the same input as `get_car_image`, the reviewed wheel centres and tyre ground-contact points in pixels of the exact image delivered, with its ETag, or `unavailable` with a reason. No scope or sign-in change.

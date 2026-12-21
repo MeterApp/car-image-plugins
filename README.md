@@ -1,4 +1,4 @@
-# Car Image API — plugin for Claude Code, Codex and Cursor
+# Car Image API — plugin for Claude Code, Codex, Cursor and Antigravity
 
 **Website: [carimage.dev](https://carimage.dev)**
 
@@ -56,6 +56,14 @@ ln -s "$(pwd)/car-image-plugins" ~/.cursor/plugins/local/car-image
 
 Then reload Cursor.
 
+### Google Antigravity
+
+```bash
+agy plugin install https://github.com/MeterApp/car-image-plugins
+```
+
+Antigravity reads `.antigravity-plugin/plugin.json` and connects both servers from `mcp_config.json`. Sign in when the agent first calls an account tool: Antigravity opens the Car Image sign-in in your browser and keeps the connection.
+
 ### Skills only, any agent
 
 ```bash
@@ -64,7 +72,7 @@ npx skills add MeterApp/car-image-plugins
 
 ### Then sign in, when you want an image
 
-The plugin works before you sign in: its catalog server looks vehicles up and shows the picture a vehicle's page already has, free and with no account. Sign in when you first want an image in the view, paint and size you asked for: your agent opens a Car Image sign-in in the browser and keeps the connection. In Claude Code the agent can start it for you and hand you a link, and `/mcp` (select `plugin:car-image:car-image`) shows the connection and signs in again if needed. Codex, Cursor and the Claude and ChatGPT apps sign in the same way from their connector settings. The plugin itself takes no key.
+The plugin works before you sign in: its catalog server looks vehicles up and shows the picture a vehicle's page already has, free and with no account. Sign in when you first want an image in the view, paint and size you asked for: your agent opens a Car Image sign-in in the browser and keeps the connection. In Claude Code the agent can start it for you and hand you a link, and `/mcp` (select `plugin:car-image:car-image`) shows the connection and signs in again if needed. Codex, Cursor, Antigravity and the Claude and ChatGPT apps sign in the same way from their connector settings. The plugin itself takes no key.
 
 For scripts, CI and the SDK, create an API key in [the dashboard](https://carimage.dev/dashboard?ref=plugin) and keep it as a secret in that environment; the plugin never uses it. On a machine with no browser at all, connect the server yourself with your key as a header, as [the install page](https://carimage.dev/install?ref=plugin) shows, instead of using the plugin's connection.
 

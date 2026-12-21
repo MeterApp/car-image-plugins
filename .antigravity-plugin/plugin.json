@@ -1,0 +1,31 @@
+{
+  "name": "car-image",
+  "displayName": "Car Image API",
+  "version": "1.37.0",
+  "description": "Studio-quality vehicle images with transparent backgrounds: look up any make, model, year or VIN, then pick one of nine angles and any paint color.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show me a red 2018 Mazda MX-5 Miata from the side.",
+    "Compare a 2023 Toyota RAV4, Honda CR-V and Mazda CX-5 in the same angle and paint.",
+    "Which views of a 2024 Porsche 911 are prepared, and at what quality?"
+  ],
+  "author": {
+    "name": "Meter",
+    "email": "jonathan@carimage.dev",
+    "url": "https://meterapp.co"
+  },
+  "homepage": "https://carimage.dev/docs?ref=plugin",
+  "repository": "https://github.com/MeterApp/car-image-plugins",
+  "license": "MIT",
+  "keywords": [
+    "car",
+    "vehicle",
+    "image",
+    "catalog",
+    "automotive",
+    "mcp",
+    "png",
+    "transparent",
+    "vin"
+  ]
+}

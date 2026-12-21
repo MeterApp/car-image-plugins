@@ -1,6 +1,6 @@
 # Contributing — the Car Image cross-agent plugin
 
-Car Image ships native packages for Claude Code, Codex, Cursor and Open Plugins. This directory is the source of truth and
+Car Image ships native packages for Claude Code, Codex, Cursor, Google Antigravity and Open Plugins. This directory is the source of truth and
 is published verbatim to the public `MeterApp/car-image-plugins` repository,
 where these files sit at the repository root. Everything here is customer- and
 agent-visible.
@@ -16,8 +16,11 @@ agent-visible.
 | `.codex-plugin/plugin.json` | `codex plugin add car-image@meterapp` (also the directory listing) |
 | `.cursor-plugin/plugin.json` | Cursor |
 | `.plugin/plugin.json` | Open Plugins, and anything else that reads the portable schema |
+| `.antigravity-plugin/plugin.json` | `agy plugin install https://github.com/MeterApp/car-image-plugins` and the Antigravity Marketplace listing (logo, suggested prompts) |
 | `.mcp.json` | Hosted MCP servers for Codex, Cursor and Open Plugins |
-| `skills/` | Codex, Cursor, Open Plugins and `npx skills add MeterApp/car-image-plugins` |
+| `mcp_config.json` | The same hosted servers for Antigravity, which never loads `.mcp.json` |
+| `assets/logo.png` | The Antigravity listing logo: square, transparent padding, PNG (the Anthropic Directory refuses SVG) |
+| `skills/` | Codex, Cursor, Antigravity, Open Plugins and `npx skills add MeterApp/car-image-plugins` |
 
 The Claude marketplace installs `./claude`. Its manifest selects the
 vehicle-images profile on both hosted servers. The other packages install
@@ -26,8 +29,9 @@ directory as the plugin root.
 
 ## Rules
 
-- **Manifest versions move together.** All four `plugin.json` files carry the
-  same `version`, and `CHANGELOG.md` gains a `## <version> ` heading in the same
+- **Manifest versions move together.** All five `plugin.json` files carry the
+  same `version` (and the plugin-version header in `.mcp.json`, `mcp_config.json`
+  and the Claude manifest), and `CHANGELOG.md` gains a `## <version> ` heading in the same
   commit. The source repository's release validator fails otherwise.
 - **Product facts do not drift.** A plan counts vehicle images: one vehicle
   in one color from one view, once per UTC month, delivered as often as
@@ -70,6 +74,9 @@ directory as the plugin root.
   folder, and the description says both when to use the skill *and* when not to
   — that text is the only thing the model routes on. The validator requires at
   least 120 characters.
+- **A skill body stays under 24,000 bytes.** Antigravity loads only that much
+  of a `SKILL.md` after its frontmatter. Move detail into `references/*.md`
+  next to the skill and link it.
 - **`agents/openai.yaml` stays in sync with its skill.** Declare the MCP
   dependency only for skills that actually call MCP tools (`car-image`,
   `car-image-urls`, `vehicle-catalog`, `car-3d`, `car-image-support`); the SDK and setup skills must
@@ -124,6 +131,7 @@ claude plugin validate . --strict
 claude plugin validate ./claude --strict
 CODEX_HOME="$(mktemp -d)" codex plugin marketplace add . --json
 npx -y skills@latest add . --list
+agy plugin validate . --strict   # Antigravity, macOS: only the ".mcp.json: never loaded" warning is expected
 ```
 
 CI runs all of these on every push, plus a scheduled check that the hosted MCP

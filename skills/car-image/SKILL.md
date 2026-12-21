@@ -13,7 +13,7 @@ Studio-quality, transparent-background images of any vehicle in the open [`@mete
 
 ## Check readiness and quality
 
-When the human asks whether an image is already prepared/cached or what quality it has, resolve the vehicle first, then call `get_image_availability({ vehicle, view, color })`. Omit `view` for all nine. **Prepared means stored and served at once, in any color and size.** A view that is not prepared is put in the queue when it is asked for and is typically ready in minutes. Report `cached` and `quality` (`standard`, `enhanced`, `premium`, or null), and for a view that is not prepared `render_eta`: the queue's wait in seconds, an estimate. Each view also carries `verified`: true means the image served for that view was compared with the manufacturer's own material for that model year and matched. It is a separate fact from prepared, and most views are not verified yet: say so when a view is verified, and never describe one that is not as wrong or doubtful. The check is free and read-only. It leaves the queue and image allowance untouched. Checking never authorizes asking for an image or upgrading one. A missing public preview is not proof that an authenticated view is not prepared.
+Whether a view is prepared, at which quality and whether it is verified: `get_image_availability({ vehicle, view, color })`, free and read-only, never a reason to request an image. How to read and report it: [references/availability.md](references/availability.md).
 
 ## Two steps, every time
 
@@ -81,33 +81,13 @@ If you already showed the picture with `get_car_image` and the person then asks 
 
 ### What people ask for
 
-| Request | Calls | Counts |
-| --- | --- | --- |
-| "Show me a 2024 Porsche 911" | lookup, `get_car_image` → shown inline (a terminal: one signed URL instead) | 1 vehicle image |
-| "Now from the side" / "in blue" | `get_car_image` with the same `vehicle`, new `view` or `color` | 1 image each |
-| "Show me every angle" | the same `vehicle`, all nine views | 9 images. Look the car up, then ask before requesting images: all nine (9 images of the month), or front-3-4, side and rear-3-4 (3) |
-| "What paint suits it?" | the same `vehicle` and `view`, one call per paint | 1 image per paint: agree the shortlist first |
-| "Compare the RAV4 and the CR-V" | one lookup per car, then the same `view`, `color` and size for each. The tools return images, not specifications: add the comparison in words yourself and say those figures are not from the catalog | 1 image per car |
-| "What does my car look like?" with a VIN | `decode_vin`, then `get_car_image` with `vehicle: vehicle.id`; show the decoded trim and engine as text | 1 image |
-| "How did the Civic change?" | one lookup per model year, the same `view` and `color` | 1 image per year |
-| "The Toyota logo" | `get_make_logo` | 1 vehicle image |
-| "How many images are left this month?" / "What does this cost?" | `get_account` / `get_pricing` | free |
-| "That looks wrong" / "That's great" | no call: an image is rated from the Recent images card on [the dashboard](https://carimage.dev/dashboard?ref=plugin#feedback) | none |
-| "You don't have my car" | no call: say the catalog does not carry it and stop; never substitute another car | none |
+Common requests with their calls and counts (every angle, a paint shortlist, comparisons, a VIN, a logo, usage questions, "that looks wrong"): [references/requests.md](references/requests.md).
 
 A request for more than three images is a batch when the user has not specified a count: say the number and the cost, and wait for a yes.
 
 ## What an image counts — say this before a big batch
 
-- A plan counts **vehicle images**: one vehicle (make, model, year) in one color from one view, counted **once a month** (UTC) and then delivered as often as needed, at any size and format. A repeat, another size, a cache hit, a signed URL and its loads and renewals add nothing that month. No credit is charged for an image: the result says `billing.credits_charged: 0` and `billing.vehicle_images` (`used`, `included`).
-- A view of a vehicle the catalog has not prepared yet counts as one vehicle image like any other. It is put in the queue, not made while the call waits: the call answers `409` `image_queued` at once (not a failure, nothing counted or charged) with `eta`, and we prepare the vehicle in that view so it can be shown in any color. One image is typically ready in about 8 minutes; for a vehicle with no image yet, a view other than front-3-4 typically takes about 25 minutes, because the first image is prepared first and the others from it. Tell the person when to expect it (`eta.estimated_ready_at`, an estimate), make the same call again after `retry_after_seconds`, and never substitute another vehicle or view. Once prepared, the view is stored and every color and size of it is served at once. Images are standard quality; the vehicle's front-3-4 is redrawn at enhanced quality in the background, usually within a day, at no charge, and other views stay standard.
-- **Plans.** Free: $0, no card, **30 vehicle images per account, not per month** (plus 30 more as a one-time courtesy once they run out), 100 credits once at signup, evaluation and personal projects. Pro: $99/month, 2,500 vehicle images and 1,000 credits a month, a commercial license while subscribed. Business: $199/month, 10,000 vehicle images and 4,000 credits a month. Enterprise: custom. There is **no overage**: past the allowance, images the month has not counted yet answer `402` (nothing charged) until the 1st (UTC); images already received keep serving. `get_account` reports `data.plan` and `limits_usage.vehicle_images_this_month`.
-- **Credits are not sold.** They pay only for quality upgrades (20 per view), and come with a plan each month or once at signup; credits an account already holds stay spendable. A make logo counts as one vehicle image, and credits do not buy a 3D model.
-- An account that paid before 2026-10-25 stays on the credit meter until the cutover date in its notice: 1 credit per delivered image or logo (`billing.credits_charged: 1`, `credits_remaining`), and `data.plan.meter` is `credits`.
-- Catalog search, resolve, VIN decoding, vehicle lookups by id and by list, options and the account are **free**.
-- A **3D model is in beta and costs $5 per vehicle and color**, paid upfront by the human in Stripe Checkout and never again for a vehicle and color the account already owns; credits and plans do not buy one. `create_3d_model` answers `402` with a `checkout_url` to hand them, and returns the model once they have paid. Polling, downloads and publishing (hosting it as a key-free embed) are free. Say the price before creating one (the `car-3d` skill).
-
-Twenty images of new cars count 20 vehicle images. Tell the user the number before requesting a batch they did not explicitly size, and call `get_account` first when the batch is large. For a whole catalog, `POST /api/v1/images/availability` (free, REST and the SDK; no MCP tool) says which views are prepared and what the batch would count before anything is asked for.
+A plan counts **vehicle images**: one vehicle in one color from one view, counted once per UTC month, then delivered as often as needed at any size and format. A view not prepared yet answers `409` `image_queued` (nothing counted): tell the person when to expect it, ask again after `retry_after_seconds`, and never substitute. Free: 30 vehicle images per account, not per month. There is no overage: a `402` is a question for the human. Lookups, VIN decoding, options and the account are free; a 3D model is a beta at $5, paid upfront by the human. Tell the user the number before a batch they did not size, and call `get_account` first when it is large. Plans, credits, the queue and the credit meter: [references/billing.md](references/billing.md).
 
 ## Pick the right call
 
@@ -132,7 +112,7 @@ Twenty images of new cars count 20 vehicle images. Tell the user the number befo
 
 The rows from `get_make_logo` down are included by the hosted endpoint and marketplace plugin, or with `car-image mcp --toolset all` for stdio. The `car-image-mcp` skill explains both.
 
-Without MCP tools connected, the same operations are REST endpoints — `POST /api/v1/images/resolve`, `GET /api/v1/vehicles`, `GET /api/v1/vehicles/{id}`, `POST /api/v1/vehicles/check`, `GET /api/v1/vin/{vin}`, `GET /api/v1/images/car`, `GET /api/v1/images/logo`, `POST /api/v1/image-urls`, `POST /api/v1/3d`, `GET /api/v1/3d/{id}`, `GET /api/v1/3d/{id}/files/{kind}`, `POST|DELETE /api/v1/3d/{id}/publish`, `GET /api/v1/3d/public/{public_id}` (no key), `GET /api/v1/images/options` and `GET /api/v1/account`. The `car-image-sdk` skill covers calling them from code; the CLI equivalents are `car-image resolve …`, `car-image check …`, `car-image vin …`, `car-image get …`, `car-image logo …` and `car-image 3d …`. Base URL `https://carimage.dev`; docs at [`/docs`](https://carimage.dev/docs?ref=plugin), [`/agents.md`](https://carimage.dev/agents.md) and [`/openapi.json`](https://carimage.dev/openapi.json).
+Without MCP tools connected, the same operations are REST endpoints and CLI commands: [references/rest-and-cli.md](references/rest-and-cli.md).
 
 ## What you can ask for
 
@@ -144,33 +124,13 @@ Without MCP tools connected, the same operations are REST endpoints — `POST /a
 
 ### Getting the size right
 
-`get_car_image` and each `create_car_image_urls` entry take the same sizing inputs as the REST endpoints. Each image is stored once, a 1024 px square for older images and a view-shaped canvas of up to 2560 px for new ones; nothing is upscaled.
-
-| Input | Values | Use it when |
-| --- | --- | --- |
-| `size` | `thumb` 256, `small` 512, `medium` 768, `large` 1024 | A square is fine. |
-| `aspect_ratio` | `1:1`, `4:3`, `3:2`, `16:9`, `natural` (the car's own trimmed shape) | You know the shape, not the pixels. With `width` or `height` it completes the other; both together win. Not with `size`. |
-| `resolution` | `small` 640, `medium` 1280, `hd` 1920, `2k` 2560 (the longer side, up to the stored image's size) | You want a sharpness, not a layout. `width` or `height` win. Not with `size`. |
-| `width`, `height` | up to the stored image's own size (a larger box is scaled down whole) | The layout has a box. One dimension keeps the aspect ratio; both together return exactly `width`×`height` (600×400 is 600×400, no longer a 400×400 square). |
-| `fit` | `contain` (default), `cover`, `inside` | Only matters with both dimensions. `contain` keeps the whole car and pads with transparency or the `background`; `cover` fills the box and centre-crops; `inside` keeps the car within the box and may return a smaller image (the old behaviour). |
-| `framing` | `consistent` (default), `tight`, `balanced` | A named composition instead of `trim`/`padding` (never with them; same image and count as the spelled-out form). `balanced` (= `trim: true, padding: 6`) for catalog grids and listing heroes; `tight` (= `trim: true, padding: 0`) for small thumbnails; `consistent` for galleries, spinners and several views of one car, which then share one camera scale. Side by side, neither shows two cars at their real relative size. |
-| `trim`, `padding` | `true`; 0–50 | The slot is not square. `trim` crops to the car's alpha bounds before sizing so it fills the box instead of floating in its frame; `padding` keeps a margin, as a percentage of the car's longer side, and only applies with `trim`. |
-| `shadow` | `true` | The car sits on a page or a card and should look grounded, not pasted: a soft, neutral shadow under the car, drawn from its own cut-out (semi-transparent, or grey on a `background`). Same count; not on make logos. |
-| `market` | a two-letter country code: `US`, `GB`, `DE`, `AU`, `JP` | The human named a market, or the vehicles are for one: some model years look different in different markets. Today every market gets the default appearance, and the answer's `appearance` (`{ market, scope: "default" }`) says which was served. Same image and same count under any market; omit it otherwise (the account's default market applies, if it set one), and never guess it from where the human is. |
-| `background` | `transparent` (default), `white`, `black`, hex as `rrggbb`, `#rrggbb`, `rgb` or `#rgb` | The surface cannot show transparency or wants a flat color. A solid background flattens PNG and WebP too; `jpg` cannot be transparent and defaults to white. |
-| `format` | `png` (default), `webp`, `jpg`, `auto` | `auto` negotiates WebP or PNG from each client's `Accept` header (`Vary: Accept`); a signed URL created with `auto` negotiates on every load. |
-
-A 16:9 hero: `width: 1024, height: 576, trim: true, padding: 6`. A thumbnail on a grey card: `size: "thumb", background: "#f4f4f4"`. A brand color the presets do not have: `color: "#1a2b3c"` (responses echo `#1a2b3c`; a hex equal to a preset swatch is that preset). The same vehicle, view and color is one render however it is sized, so different boxes of the same car stay fast.
+Every sizing input (`size`, `aspect_ratio`, `resolution`, `width`/`height`, `fit`, `framing`, `trim`/`padding`, `shadow`, `market`, `background`, `format`), when to use each, and worked examples: [references/sizing.md](references/sizing.md).
 
 ## Authentication
 
 The catalog server needs no credential. The account server signs in through browser OAuth managed by the host: the plugin itself takes no key. If the account tools work, use that connection; it is the only sign-in you need. If they ask for sign-in, follow [Before the account is connected](#before-the-account-is-connected): the `authenticate` tool, or `/mcp` in Claude Code (select `plugin:car-image:car-image` and authenticate).
 
-You never handle a key yourself: do not ask for one in the conversation, and do not look for one on the machine to put in a command or a header. Code you write for the user's own application gets its key from that application's secret settings, which the user manages (the `car-image-sdk` skill). Keys look like `cimg_…`; a user without one creates one at [the dashboard](https://carimage.dev/dashboard?ref=plugin) and keeps it where their application keeps its secrets.
-
-**Never** put a key in a URL, in HTML, in client-side JavaScript, in a commit, in a log line, in a screenshot, in a config file that gets committed, or in a prompt. Do not guess or fabricate keys.
-
-Browser code must never hold the key. Mint signed URLs server-side instead — that is what `create_car_image_urls` is for.
+You never handle a key yourself, never ask for one and never put one where a browser, repository or log can see it: [references/keys.md](references/keys.md).
 
 ## Work the user can trust
 
@@ -184,23 +144,7 @@ Browser code must never hold the key. Mint signed URLs server-side instead — t
 
 ## When something fails
 
-Every JSON failure is an RFC 9457 `application/problem+json` document with `detail` and `request_id`. Keep the `request_id` — it is what support needs.
-
-| Status | Meaning | Do |
-| --- | --- | --- |
-| `Input validation error` | The tool refused an argument before the API saw it: an unknown view or format, a value out of range, a vehicle id together with a make. Nothing was charged. | The message names the argument and the rule: fix that one and call again. The type is rarely the cause, because a host that sends arguments as text is read as it meant: `"true"` is the flag, `"960"` the number, and the JSON of `images` the list. Only a `car-image mcp` server older than CLI 1.9.4 refuses a flag or a list sent that way: leave `trim`, `padding` and `renew` out there, and when it refuses `images` itself use `get_car_image` with `vehicle`, `view`, `color`, `width` and `height`. Do not abandon the render. |
-| 400 | Invalid parameter (`parameter` names it, `retryable: false`) | Views, `fit` and `format` are fixed enums; `color` is a preset name, a CSS color name or a hex; `vehicle` cannot be sent with make, model or year; `padding` needs `trim`; `jpg` cannot be `transparent`. Fix the value with `list_image_options` or `resolve_vehicle`; sending it again unchanged always fails. |
-| 401 | Missing or invalid credential | For the plugin, ask the user to reconnect through the host’s MCP sign-in controls (`/mcp` in Claude Code). For code in their project, the application's key is missing or revoked: the user fixes it where the application keeps its secrets. Never guess a key. |
-| 402 | `code: "plan_image_limit"` (the month's vehicle images, or Free's per account, are used up), with `plan`, `used`, `included`, `requested`, `resets_at`, `checkout_url` and `pack_url`; or `code: "subscription_required_for_credits"` (not enough credits for a quality upgrade: credits are not sold), or `code: "model_3d_payment_required"` (a 3D model, in beta at $5, that the account has not paid for: its `checkout_url` is that model's Checkout), or `code: "plan_vehicle_limit"` on an account still on the credit meter. Nothing was charged. | **Stop and ask the human.** Tell them the plan, what it includes and when it resets (`resets_at`), and hand them `checkout_url` (the next plan, with its price) or `pack_url` (a one-time Image Pack). Images already received this month still serve. Never retry the `402`, buy anything or change a plan on your own. |
-| 404 | Vehicle not in the catalog under that name (`code: "vehicle_not_found"`), or an unknown vehicle id | Look the vehicle up before requesting the image by id. Read the problem's `suggestions` first (up to five real catalog vehicles with ids, closest first) and retry with `vehicle: <id>` when one is plainly the car, or show them to the user; call `resolve_vehicle` when they are empty. Do not send the same name again in another view or color. If it is really missing, say so and stop. Do not invent vehicles or substitute a different one. |
-| 409 | `code: "image_queued"`: the view is not prepared yet and is in the queue. Not a failure; nothing is counted or charged. `eta` (`typical_seconds`, `slow_seconds`, `estimated_ready_at`) is an estimate, typically about 8 minutes for one image | Tell the human when to expect it and make the same call again after `retry_after_seconds` (asking earlier is free and answers the same `409`). Do not loop, do not treat it as a connection problem, and never substitute another vehicle or view. A signed URL for such an image is still returned (`queue.images`) and serves it once prepared. |
-| 429 | Rate limited (per key, or per account with `code: "account_rate_limited"`), or `code: "account_image_capacity"` (the account reached its daily limit for preparing new views. Prepared views stay available) | Wait `Retry-After` seconds, retry once. Never hammer; the daily limit resets at midnight UTC (`reset_at`), so do not ask for new images before then. `code: "image_preparation_rate_limited"`: the account has queued as many views as its plan may start in the window; wait `Retry-After`. |
-| 502 | The image request failed | Nothing is counted or charged. Retry once later; if it fails again, offer the human `report_issue` with the `request_id` (and `endpoint`, `vehicle`, `view`, `color` in `context`). |
-| 503 | Upstream briefly unavailable, `image_preparation_paused` (preparation of new views is paused. Retry once after `Retry-After`), or `image_preparation_at_capacity` (preparation of new views resumes at `reset_at`, midnight UTC) | Nothing charged. Wait `Retry-After`; at capacity, do not retry before `reset_at`: tell the human when it resumes and that cached images still serve. |
-
-The full table, including every `type` URI, is in [references/errors.md](references/errors.md).
-
-**Feedback.** An incorrect image or a call that fails in a way that looks like a Car Image bug: with the human's agreement, `report_issue` with the failed call's `request_id`; it is private to them and the team, and they are emailed when it is fixed. When the human wishes the API did something it does not, `request_feature`. Both answer with `similar` items first: `upvote_feedback` the one that matches instead of filing it again. A vehicle the catalog lacks is not an issue: say so and stop. Offer `submit_review` only after real use, with their own rating and words.
+Every failure carries a `request_id`: keep it, support needs it. A `402` means stop and ask the human (never retry, buy or change a plan); a `404` means read the problem's `suggestions` or look the vehicle up, never send the same name again; a `409` `image_queued` is not a failure, so ask again after `retry_after_seconds`; a `429` or `503` means wait `Retry-After`. What to do for each status, and how to report a bug: [references/failures.md](references/failures.md). Every `type` URI: [references/errors.md](references/errors.md).
 
 ## Never do these on your own
 
@@ -213,13 +157,7 @@ The full table, including every `type` URI, is in [references/errors.md](referen
 
 ## Make logos
 
-`get_make_logo({ make: "toyota", width: 256, trim: true })` returns a catalog make logo inline; `car-image logo --make Toyota --width 256 --trim --out toyota-logo.png` and `client.getMakeLogo({ make: "toyota", width: 256 })` save one. REST: `GET /api/v1/images/logo?make=toyota`. The tool is on `?toolset=all`, which the plugin configures; a connection on the bare URL has no logo tool (the `car-image-mcp` skill).
-
-- **A logo counts as one vehicle image on the plan**, exactly like one vehicle in one color from one view: counted once per make per UTC month (on Free, once per account), then delivered as often as wanted at any size and format. A failed delivery is not counted, and no credits are involved (`X-Credits-Charged: 0`). Past the allowance it answers `402` `plan_image_limit` like any image: stop and ask the human. An account still on the credit meter pays 1 credit per delivery.
-- Takes the make and the image transforms (`size`, `width`/`height`, `fit`, `background`, `trim` with `padding`, `format`; `auto` returns PNG over MCP). No model, year, view, paint color or custom prompt, and no signed URL: download the file and host it for a site. An unknown make is a `404`.
-- Inspect each logo for accuracy before using it. Do not use the vehicle image or URL tools for logos.
-
-Logos are third-party trademarks. They are served for referential display of the make they identify, no license is granted, and they sit outside every VehiclesDB indemnity — see the [API terms](https://carimage.dev/terms?ref=plugin#logos) and the [logo docs](https://carimage.dev/docs/logos?ref=plugin).
+`get_make_logo({ make })` (on `?toolset=all`, which the plugin configures) counts as one vehicle image. Logos are third-party trademarks: no license is granted. Counting, options and terms: [references/logos.md](references/logos.md).
 
 ## Product help and billing links
 
