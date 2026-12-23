@@ -29,7 +29,7 @@ With MCP connected the tools are `create_3d_model`, `get_3d_model` and `publish_
 
 | Case | Wall time | Why |
 | --- | --- | --- |
-| First model of a vehicle | **10–20 minutes** | The build waits for four prepared reference views (`stage: views`). It then builds and finishes the mesh (`geometry`) and applies the paint texture (`texture`). |
+| First model of a vehicle | **15–30 minutes** | The build waits for four prepared reference views (`stage: views`). It then builds and finishes the mesh (`geometry`) and applies the paint texture (`texture`). |
 | Another color of the same vehicle | **1–2 minutes** | The finished mesh already exists; only the paint changes. |
 | The model already exists (someone asked for this vehicle in this color) | immediate once paid | `200` with `status: "ready"` and the files. The price is the same: an account that has not paid gets the `402` first. |
 
