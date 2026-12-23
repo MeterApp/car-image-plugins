@@ -15,7 +15,7 @@ For vehicle images in chat, resolve the vehicle and call `get_car_image` with it
 
 Prepared views are ready to use in any paint color and supported size. Use `get_image_availability` with the vehicle id, view and color to check availability and quality for free. Omit `view` to check all nine angles.
 
-Car Image prepares other views on request. An image request for a view in the queue returns `409` with code `image_queued` and an estimated wait, typically about eight minutes for one image. The queued request counts nothing. Ask again after the indicated wait or use a signed URL that serves the image once it is ready.
+Car Image prepares other views on request. An image request for a view in the queue returns `409` with code `image_queued` and an estimated wait. The queued request counts nothing. Ask again after the indicated wait or use a signed URL that serves the image once it is ready.
 
 ## Install
 

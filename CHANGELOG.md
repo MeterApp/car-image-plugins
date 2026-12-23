@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.37.1 — 2026-12-23
+
+- The skills no longer state a typical wait for an image that is not prepared yet: the wait moves with the queue, so the agent quotes the `eta` in the answer. They also say what quality new views have today: enhanced or better, with some older views still standard. No tool, scope or sign-in change.
+
 ## 1.37.0 — 2026-12-20
 
 - Google Antigravity installs the plugin natively: `agy plugin install https://github.com/MeterApp/car-image-plugins` reads the new `.antigravity-plugin/plugin.json` (listing name, description, logo and suggested prompts) and connects the same two hosted servers from `mcp_config.json`, signing in with the browser on the first account tool call. The `car-image` and `car-image-mcp` skills keep their detail in linked reference files, so each skill body loads whole in every host. No tool, scope or price change.
