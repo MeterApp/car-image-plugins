@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.38.1 — 2026-12-24
+
+- The Car Image API icon is now a solid car on black.
+
 ## 1.38.0 — 2026-12-24
 
 - `plate`: an image can wear your own license plate, made from your name and logo at [carimage.dev/license-plates](https://carimage.dev/license-plates?ref=plugin) or with `POST /api/v1/plates`. `car-image` lists it in the sizing reference. The same vehicle image; no scope or sign-in change.

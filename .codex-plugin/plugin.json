@@ -1,6 +1,6 @@
 {
   "name": "car-image",
-  "version": "1.38.0",
+  "version": "1.38.1",
   "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, decode VINs for free, or order textured 3D models (beta).",
   "author": {
     "name": "Meter",
@@ -38,7 +38,7 @@
       "Show a red 2024 Porsche 911 from the side.",
       "Add vehicle images to a comparison page for a 2023 Toyota RAV4, Honda CR-V and Mazda CX-5."
     ],
-    "brandColor": "#CE3600",
+    "brandColor": "#171717",
     "composerIcon": "./claude/.claude-plugin/icon.png",
     "logo": "./claude/.claude-plugin/icon.png",
     "supportURL": "https://carimage.dev/help?ref=plugin",

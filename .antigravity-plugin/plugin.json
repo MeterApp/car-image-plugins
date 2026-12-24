@@ -1,7 +1,7 @@
 {
   "name": "car-image",
   "displayName": "Car Image API",
-  "version": "1.38.0",
+  "version": "1.38.1",
   "description": "Studio-quality vehicle images with transparent backgrounds: look up any make, model, year or VIN, then pick one of nine angles and any paint color.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
