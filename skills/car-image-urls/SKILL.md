@@ -151,6 +151,7 @@ Do not download images to serve them from the project's assets, its storage or i
 - **A catalog or inventory**: the same call with `{"images": [...]}`, up to 100 a call, once per vehicle when it enters the catalog; store each `url` in a column beside the vehicle.
 - **No call at all**: sign the same URLs on the server with the key's signing secret, `carImageUrl` from `@meterapp/car-image-sdk` (the React `<CarImage>` server component does it too).
 - **The user picks the car** (a configurator, a quote form): the browser searches `GET /api/v1/vehicles?q=` (free, no key) and asks the project's own server for the chosen car's URL, which the server signs. The key and the signing secret never reach the browser.
+- **A search over images** (an internal library, an admin picker): the project's server calls `GET /api/v1/images/search?q=<words>` with the key; each result carries the hosted `url` to store. `source=account` searches only the images the account already has, and lists them all without `q`. Show catalog results as text: loading a result with `counts_image: true` counts a vehicle image.
 
 Each image counts as one vehicle image the first time it loads in a calendar month, however many people see it; every other load is free. Rotating the key's signing secret or revoking the key ends its URLs. Files are only for print, an offline app bundle or a document; an Image Pack is for a set the customer hosts forever. `search_help` has the terms when the user asks (the `car-image-support` skill). Guide: https://carimage.dev/docs/guides/hosted-urls?ref=plugin
 

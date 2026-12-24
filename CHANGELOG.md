@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.38.0 — 2026-12-24
+
+- `plate`: an image can wear your own license plate, made from your name and logo at [carimage.dev/license-plates](https://carimage.dev/license-plates?ref=plugin) or with `POST /api/v1/plates`. `car-image` lists it in the sizing reference. The same vehicle image; no scope or sign-in change.
+
+## 1.37.2 — 2026-12-24
+
+- The `car-image-urls` skill knows image search: `GET /api/v1/images/search` returns the hosted URL of each image found by words, and `source=account` searches only the images the account already has. No tool, scope or sign-in change.
+
 ## 1.37.1 — 2026-12-23
 
 - The skills no longer state a typical wait for an image that is not prepared yet: the wait moves with the queue, so the agent quotes the `eta` in the answer. They also say what quality new views have today: enhanced or better, with some older views still standard. No tool, scope or sign-in change.
