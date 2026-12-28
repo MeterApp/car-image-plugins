@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.38.3 — 2026-12-28
+
+- The support skill says an Image Pack or Vehicle Pack can be paid for before signing in, then added at carimage.dev/claim-pack with the email used to pay. Plans still sign in first. No tool, scope or sign-in change.
+
 ## 1.38.2 — 2026-12-26
 
 - Every image now has a soft ground shadow by default, added when the image is delivered. The skills know `shadow=0` returns the bare cut-out (SDK 1.55.0 or later, CLI 1.45.0 or later), and no longer tell the agent to add `shadow=1`. The same vehicle image; no tool, scope or sign-in change.
