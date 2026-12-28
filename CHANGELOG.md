@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.39.0 — 2026-12-28
+
+- New read-only tool on `?toolset=all`, `list_hosted_image_loads`: how often each hosted image of the account loaded in a month, most loaded first, crawler loads apart. Forty-four tools in all, twenty-five documented extras; the twelve core tools and the vehicle-images profile are unchanged. No scope or sign-in change.
+
 ## 1.38.4 — 2026-12-28
 
 - The SDK skill knows the `vehicle.matched` webhook event: a make, model and year your account sent before that did not match the catalog now does. No tool, scope or sign-in change.
