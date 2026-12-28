@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.38.4 — 2026-12-28
+
+- The SDK skill knows the `vehicle.matched` webhook event: a make, model and year your account sent before that did not match the catalog now does. No tool, scope or sign-in change.
+
 ## 1.38.3 — 2026-12-28
 
 - The support skill says an Image Pack or Vehicle Pack can be paid for before signing in, then added at carimage.dev/claim-pack with the email used to pay. Plans still sign in first. No tool, scope or sign-in change.
