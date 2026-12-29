@@ -42,7 +42,7 @@ get_car_image({ vehicle: "veh_59854qbgfvar3", view: "side", color: "red", width:
 | `confidence: "low"` | Show the candidates and ask. Wait for the person to choose before requesting an image. |
 | `confidence: "medium"`, in the year asked for | Render, and say in one line which vehicle you chose. |
 | `confidence: "high"`, in the year asked for | Render. |
-| No match | Not yet a missing vehicle: send only the year, make and model again, or `search_vehicles` with the model family alone. When the catalog really lacks it, say the catalog does not carry it and stop; never substitute another car. |
+| No match | Not yet a missing vehicle: send only the year, make and model again, or `search_vehicles` with the model family alone. Its `suggestions` are close vehicles, not matches: name them and ask. When the catalog really lacks it, say the catalog does not carry it and stop; never substitute another car. |
 
 The rows are in order: the first one that fits decides. `candidates` lists the nameplate's other variants that year (a Giulia Quadrifoglio next to the Giulia); offer them when the user may have meant one, and never treat them as a reason to stall a `high` match.
 

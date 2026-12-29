@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.2 — 2026-12-29
+
+- `search_vehicles` lists close catalog vehicles in `suggestions` when no model matches; the skill says to ask the user which one they mean. No tool, scope or sign-in change.
+
 ## 1.40.1 — 2026-12-29
 
 - `check_vehicles` reads a `package` beside a vehicle id, or beside make, model and year, and names it in `vehicle.package`; one the car does not have is ignored. No tool, scope or sign-in change.
