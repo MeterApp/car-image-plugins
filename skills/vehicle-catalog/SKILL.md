@@ -37,7 +37,7 @@ Then use the id: `get_car_image({ vehicle, view, color })` to show it in chat (t
 
 `resolve_vehicle` (REST: `POST /api/v1/images/resolve`) takes a phrase and returns `params` (with `vehicle_id`), `display`, `candidates`, `confidence` (`high`, `medium` or `low`) and `extracted`, what it read out of the phrase.
 
-When the human named a market of sale, or the list is for one, pass `market` (a two-letter country code such as `AU`) to `resolve_vehicle` or `check_vehicles`: some model years look different in different markets. Today every market gets the default appearance, and the answer's `appearance` (`{ market, scope: "default" }`) says which was served; a market never changes which vehicle matches. Omit it otherwise, and never guess it from where the human is.
+When the human named a market of sale, or the list is for one, pass `market` (a two-letter country code such as `AU`) to `resolve_vehicle` or `check_vehicles`: some model years look different in different markets. Today every market gets the default appearance, and the answer's `appearance` (`{ market, scope: "default" }`) says which was served; a market never changes which vehicle matches, only which appearance packages a name may end in. Omit it otherwise, and never guess it from where the human is.
 
 ```
 "red 2018 Mazda MX-5 Miata, side view"
@@ -84,7 +84,7 @@ check_vehicles({ vehicles: [
 ```
 
 - Send names as the data spells them; do not clean them up first. The check applies the image endpoints' own rules (nicknames, separators, aliases, trim words, badges, typos), and a name you rewrite may read differently from the one the data will send later.
-- **`match`**: store `vehicle.id` beside the row and request its images by that id, in every view and color. `vehicle.match` other than `exact` means a looser rule read the name; for `trim`, `badge` and `fuzzy`, tell the user which vehicle it is; for `year`, a nearby model year answers for one the catalog lacks, so tell the user which year (`vehicle.year`).
+- **`match`**: store `vehicle.id` beside the row and request its images by that id, in every view and color. `vehicle.match` other than `exact` means a looser rule read the name; for `trim`, `badge` and `fuzzy`, tell the user which vehicle it is; for `year`, a nearby model year answers for one the catalog lacks, so tell the user which year (`vehicle.year`). A match with `vehicle.package` (`Camaro IROC-Z` 1987) was named by an appearance package: the id alone is the car without it, so request `vehicle.image_path`, or the make, model and year as sent, and keep those beside the row.
 - **`suggestion`**: the catalog lacks the vehicle as named. `suggestions` are other vehicles (the same model in its nearest year, a related model), never a stand-in: ask the user, or apply a rule they chose ("use the nearest year"), before storing one.
 - **`miss`**: nothing close. Skip it in every view and color and say so; never fill the gap with another vehicle.
 - **`invalid`**: `error` says what to fix (usually a missing year).
