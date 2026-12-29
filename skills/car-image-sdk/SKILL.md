@@ -31,7 +31,7 @@ const { data } = await client.resolve("2018 Mazda MX-5 Miata");
 if (data.confidence !== "high" || !data.params.vehicle_id || data.params.year !== 2018) {
   throw new Error("Vehicle needs human review before requesting an image");
 }
-const image = await client.getImage({ vehicle: data.params.vehicle_id, view: "side", color: "red" });
+const image = await client.getImage({ vehicle: data.params.vehicle_id, package: data.params.package, view: "side", color: "red" });
 // image.bytes, image.requestId; X-Vehicle-Images-Used / X-Vehicle-Images-Included say the month's usage
 ```
 

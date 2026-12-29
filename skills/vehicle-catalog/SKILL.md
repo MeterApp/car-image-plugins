@@ -25,13 +25,13 @@ When the human asks whether an image is already prepared/cached or what quality 
 
 | You have | Call | Take |
 | --- | --- | --- |
-| A car named in words ("2018 Mazda MX-5 Miata") | `resolve_vehicle({ query })` | `params.vehicle_id`, plus `params.view` and `params.color` |
+| A car named in words ("2018 Mazda MX-5 Miata") | `resolve_vehicle({ query })` | `params.vehicle_id`, plus `params.view`, `params.color` and, when the words named one, `params.package` |
 | A VIN, full or partial | `decode_vin({ vin, year? })` | `vehicle.id` |
 | A make, and a question about what it offers | `search_vehicles({ query, year?, limit? })` | `id` (the year the query names) or `ids` by year |
 | Nothing named ("a random car", "something sporty") | choose a year, make and model yourself, then `resolve_vehicle`; name your pick in the reply | as above |
 | A list of vehicles (a catalog, a spreadsheet, a feed) | `check_vehicles({ vehicles: [{ make, model, year, ref? }] })`, up to 100 a call; `car-image check <file>` or `client.checkVehicles` for more | `results[].vehicle.id` of each match |
 
-Then use the id: `get_car_image({ vehicle, view, color })` to show it in chat (the picture appears inline; the `car-image` skill), `create_car_image_urls` with the id in its `images` array for a page, app, email or document (`car-image-urls`) or as a link in a terminal, `create_3d_model` for a model (`car-3d`). One lookup serves every view, paint and size of that car.
+Then use the id: `get_car_image({ vehicle, view, color })` to show it in chat (the picture appears inline; the `car-image` skill), `create_car_image_urls` with the id in its `images` array for a page, app, email or document (`car-image-urls`) or as a link in a terminal, `create_3d_model` for a model (`car-3d`). One lookup serves every view, paint and size of that car. When it returned a `package` (`f-sport`), pass that to the image tools too: the id alone is the car without it.
 
 ## Words in, a vehicle out
 
@@ -84,7 +84,7 @@ check_vehicles({ vehicles: [
 ```
 
 - Send names as the data spells them; do not clean them up first. The check applies the image endpoints' own rules (nicknames, separators, aliases, trim words, badges, typos), and a name you rewrite may read differently from the one the data will send later.
-- **`match`**: store `vehicle.id` beside the row and request its images by that id, in every view and color. `vehicle.match` other than `exact` means a looser rule read the name; for `trim`, `badge` and `fuzzy`, tell the user which vehicle it is; for `year`, a nearby model year answers for one the catalog lacks, so tell the user which year (`vehicle.year`). A match with `vehicle.package` (`Camaro IROC-Z` 1987) was named by an appearance package: the id alone is the car without it, so request `vehicle.image_path`, or the make, model and year as sent, and keep those beside the row.
+- **`match`**: store `vehicle.id` beside the row and request its images by that id, in every view and color. `vehicle.match` other than `exact` means a looser rule read the name; for `trim`, `badge` and `fuzzy`, tell the user which vehicle it is; for `year`, a nearby model year answers for one the catalog lacks, so tell the user which year (`vehicle.year`). A match with `vehicle.package` (`Camaro IROC-Z` 1987) was named by an appearance package: the id alone is the car without it, so pass `package` beside it, and keep both with the row.
 - **`suggestion`**: the catalog lacks the vehicle as named. `suggestions` are other vehicles (the same model in its nearest year, a related model), never a stand-in: ask the user, or apply a rule they chose ("use the nearest year"), before storing one.
 - **`miss`**: nothing close. Skip it in every view and color and say so; never fill the gap with another vehicle.
 - **`invalid`**: `error` says what to fix (usually a missing year).

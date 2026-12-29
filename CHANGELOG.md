@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.0 — 2026-12-29
+
+- The image tools take `package`, the slug of an appearance package (`f-sport`, `iroc-z`), beside a vehicle id. The skills say to pass the one a lookup returns, because the id alone is the car without it. No tool, scope or sign-in change.
+
 ## 1.39.1 — 2026-12-29
 
 - `check_vehicles` finds a car named by its appearance package (`Camaro IROC-Z` 1987) and says which one in `vehicle.package`; the vehicle-catalog skill says to request `vehicle.image_path` for it, because the id alone is the car without the package. No tool, scope or sign-in change.
