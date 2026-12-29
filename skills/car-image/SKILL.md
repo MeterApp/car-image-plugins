@@ -9,7 +9,7 @@ When no view is specified, use **Front three-quarter (facing left)**, `view=fron
 
 # Car Image API
 
-Studio-quality, transparent-background images of any vehicle in the open [`@meterapp/vehicle-db`](https://github.com/MeterApp/vehicle-db) catalog — 1,638 makes, 43,664 models, model years 1931-2027. Nine views, any paint color, PNG/WebP/JPG up to 2560 px (1024 px for older images).
+Studio-quality, transparent-background images of any vehicle in the open [`@meterapp/vehicle-db`](https://github.com/MeterApp/vehicle-db) catalog — 1,639 makes, 43,673 models, model years 1931-2027. Nine views, any paint color, PNG/WebP/JPG up to 2560 px (1024 px for older images).
 
 ## Check readiness and quality
 
