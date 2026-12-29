@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.1 — 2026-12-29
+
+- `check_vehicles` reads a `package` beside a vehicle id, or beside make, model and year, and names it in `vehicle.package`; one the car does not have is ignored. No tool, scope or sign-in change.
+
 ## 1.40.0 — 2026-12-29
 
 - The image tools take `package`, the slug of an appearance package (`f-sport`, `iroc-z`), beside a vehicle id. The skills say to pass the one a lookup returns, because the id alone is the car without it. No tool, scope or sign-in change.
