@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.5 — 2026-12-31
+
+- The plugin's listing and introduction describe vehicle images and VIN decoding, without 3D models. The `car-3d` skill and the 3D tools stay and work as before. No tool, scope or sign-in change.
+
 ## 1.40.4 — 2026-12-31
 
 - The image-URL skill links the email HTML in the docs, where it moved. No tool, scope or sign-in change.
