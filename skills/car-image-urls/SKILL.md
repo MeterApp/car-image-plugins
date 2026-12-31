@@ -102,7 +102,7 @@ An email, a PDF or a page in a CMS nobody re-publishes is rendered once and open
 - A URL ends (`403`), renewals included, when the account revokes the access that issued it.
 - `renew` cannot be combined with a use cap (`max_uses` must be 0).
 
-Store `renews_until` next to the URL. The story at https://carimage.dev/customers/car-images-in-email?ref=plugin shows the exact email HTML.
+Store `renews_until` next to the URL. The exact email HTML is at https://carimage.dev/docs/signed-urls?ref=plugin#email-html.
 
 ## Patterns
 

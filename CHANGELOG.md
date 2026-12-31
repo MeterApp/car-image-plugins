@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.4 — 2026-12-31
+
+- The image-URL skill links the email HTML in the docs, where it moved. No tool, scope or sign-in change.
+
 ## 1.40.3 — 2026-12-31
 
 - `create_car_image_urls` lists images that could not be prepared today under `unavailable`, with when to ask again; the skills say not to show those links. No tool, scope or sign-in change.

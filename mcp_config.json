@@ -4,7 +4,7 @@
       "url": "https://carimage.dev/api/mcp",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.40.3",
+        "X-CarImage-Plugin-Version": "1.40.4",
         "X-CarImage-Plugin-Channel": "antigravity"
       }
     },
@@ -12,7 +12,7 @@
       "url": "https://carimage.dev/api/mcp/catalog",
       "headers": {
         "X-CarImage-Integration": "plugin",
-        "X-CarImage-Plugin-Version": "1.40.3",
+        "X-CarImage-Plugin-Version": "1.40.4",
         "X-CarImage-Plugin-Channel": "antigravity"
       }
     }
