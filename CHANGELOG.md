@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.3 — 2026-12-31
+
+- `create_car_image_urls` lists images that could not be prepared today under `unavailable`, with when to ask again; the skills say not to show those links. No tool, scope or sign-in change.
+
 ## 1.40.2 — 2026-12-29
 
 - `search_vehicles` lists close catalog vehicles in `suggestions` when no model matches; the skill says to ask the user which one they mean. No tool, scope or sign-in change.
