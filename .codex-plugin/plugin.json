@@ -1,6 +1,6 @@
 {
   "name": "car-image",
-  "version": "1.40.5",
+  "version": "1.40.6",
   "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, or decode VINs for free.",
   "author": {
     "name": "Meter",

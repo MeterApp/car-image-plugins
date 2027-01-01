@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.6 — 2027-01-01
+
+- When no picture is stored for the model year asked for, the free preview names other model years that have one, and the skill says to ask before showing one of them. No tool, scope or sign-in change.
+
 ## 1.40.5 — 2026-12-31
 
 - The plugin's listing and introduction describe vehicle images and VIN decoding, without 3D models. The `car-3d` skill and the 3D tools stay and work as before. No tool, scope or sign-in change.
