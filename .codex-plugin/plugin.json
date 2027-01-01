@@ -1,6 +1,6 @@
 {
   "name": "car-image",
-  "version": "1.40.6",
+  "version": "1.41.0",
   "description": "Studio-quality vehicle images with transparent backgrounds. Browse catalog vehicles in nine angles and any paint color, create signed image URLs, or decode VINs for free.",
   "author": {
     "name": "Meter",
@@ -22,10 +22,15 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/car-image-setup/SKILL.md"
+    }
+  },
   "interface": {
     "displayName": "Car Image API",
     "shortDescription": "Vehicle images in your chat",
-    "longDescription": "Show a vehicle directly in your conversation or add it to a page, email or document. Find a make, model and year in the catalog, then request an image with a transparent background in any of nine angles and any paint color. Prepared views are ready to use. Other views are prepared on request. Signed image URLs load without an API key in the browser. Decode VINs or fetch catalog make logos.",
+    "longDescription": "Check which cars on your list are in the catalog, preview a vehicle, or compare plans and usage rights. Choose from nine angles and any paint color for an image with a transparent background. Show it in chat or add it to a page, email or document. You can also decode VINs and get make logos.",
     "developerName": "Meter",
     "category": "Developer Tools",
     "capabilities": [
@@ -34,9 +39,9 @@
     ],
     "websiteURL": "https://carimage.dev",
     "defaultPrompt": [
-      "Show me a random car image.",
-      "Show a red 2024 Porsche 911 from the side.",
-      "Add vehicle images to a comparison page for a 2023 Toyota RAV4, Honda CR-V and Mazda CX-5."
+      "Use $car-image:car-image-setup to help me get started with car images.",
+      "Is my list of cars supported?",
+      "Show me a free preview of a 2024 Porsche 911."
     ],
     "brandColor": "#171717",
     "composerIcon": "./claude/.claude-plugin/icon.png",

@@ -1,13 +1,13 @@
 {
   "name": "car-image",
   "displayName": "Car Image API",
-  "version": "1.40.6",
+  "version": "1.41.0",
   "description": "Studio-quality vehicle images with transparent backgrounds: look up any make, model, year or VIN, then pick one of nine angles and any paint color.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Show me a red 2018 Mazda MX-5 Miata from the side.",
-    "Compare a 2023 Toyota RAV4, Honda CR-V and Mazda CX-5 in the same angle and paint.",
-    "Which views of a 2024 Porsche 911 are prepared, and at what quality?"
+    "Help me get started with car images.",
+    "Is my list of cars supported?",
+    "Show me a free preview of a 2024 Porsche 911."
   ],
   "author": {
     "name": "Meter",

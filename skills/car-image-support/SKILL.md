@@ -5,6 +5,10 @@ description: Answer questions about Car Image API pricing, plans and what they c
 
 # Product help and billing
 
+For “Is this right for my app?” start with the question they asked. For an estimate, use the distinct vehicles, angles and colors they need. For example, 10 cars in two views and one color are 20 vehicle images on a monthly plan, however often each is displayed that month. Ask for missing volume or usage details one at a time.
+
+If they need commercial use, ask where they'll show the images and whether they need to keep files after a subscription ends. Compare the relevant plan and one-time pack using current terms, including limits on downloads, caching and reuse. Free is for evaluation and personal projects. A request for a comparison never starts checkout. If this host lacks the relevant tools, point to [pricing](https://carimage.dev/pricing?ref=plugin) and [terms](https://carimage.dev/terms?ref=plugin) without guessing.
+
 `search_help` and `get_pricing` are also on the plugin's `car-image-catalog` server, so pricing, licensing and what-happens-when-a-plan-ends questions can be answered before anyone signs in; `create_checkout_link` and `get_billing_link` need the account server with its full toolset, which the hosted endpoint and the marketplace plugin use by default (see the `car-image-mcp` skill).
 
 1. Call `search_help` with one product question at a time. Do not paste full customer emails, signatures, personal information, keys or payment details. Queries are privately recorded to improve articles.

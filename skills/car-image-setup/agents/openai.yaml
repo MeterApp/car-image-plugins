@@ -1,0 +1,6 @@
+interface:
+  display_name: "Get started with car images"
+  short_description: "Check your list, preview a car or compare plans"
+  default_prompt: "Use $car-image-setup to help me get started with car images."
+policy:
+  allow_implicit_invocation: true

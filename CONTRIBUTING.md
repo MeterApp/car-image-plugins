@@ -79,8 +79,11 @@ directory as the plugin root.
   next to the skill and link it.
 - **`agents/openai.yaml` stays in sync with its skill.** Declare the MCP
   dependency only for skills that actually call MCP tools (`car-image`,
-  `car-image-urls`, `vehicle-catalog`, `car-3d`, `car-image-support`); the SDK and setup skills must
-  not.
+  `car-image-urls`, `vehicle-catalog`, `car-3d`, `car-image-support`).
+- **Setup works before sign-in.** Keep the Codex and Open Plugins
+  `extensions.com.openai.onboardingSkill` and first `defaultPrompt` on
+  `car-image-setup`. This skill hands off to the one that owns the task.
+  It has no MCP dependency. Keep technical connection help in `car-image-mcp`.
 - **The plugin does no authentication.** Every MCP entry carries a URL and
   the `X-CarImage-*` attribution headers, nothing else: no plugin settings,
   no key or `Authorization` header, no `${...}` expansion, no `env` block.

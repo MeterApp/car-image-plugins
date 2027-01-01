@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.41.0 — 2027-01-01
+
+- Ask “Help me get started with car images” to check your list, preview a car or compare plans and usage rights. You can still jump straight to a task. For a saved coverage report, enter your email on the site.
+- Codex offers sign-in when you need the account connection. A free preview uses the public catalog even when you're signed in.
+
 ## 1.40.6 — 2027-01-01
 
 - When no picture is stored for the model year asked for, the free preview names other model years that have one, and the skill says to ask before showing one of them. No tool, scope or sign-in change.

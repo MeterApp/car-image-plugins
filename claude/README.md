@@ -9,11 +9,11 @@ Studio-quality catalog vehicle images with transparent backgrounds. Look up the 
 /plugin install car-image@meterapp
 ```
 
-Try “Show me a red 2018 Mazda MX-5 Miata from the side.”
+Ask “Help me get started with car images.” You can also ask “Is my list of cars supported?” or “Show me a free preview of a 2024 Porsche 911.”
 
 The catalog connection works before sign-in and can show free previews. Sign in through Claude when you need the account tools. In Claude Code, open `/mcp`, choose `plugin:car-image:car-image`, and select **Authenticate**. The browser handles sign-in.
 
-The plugin includes skills for catalog lookup, images in conversation, signed links, server-side integrations, connection setup, and product help.
+The plugin includes skills for getting started, catalog lookup, images in conversation, signed links, server-side integrations, connection setup, and product help.
 
 ## Availability
 

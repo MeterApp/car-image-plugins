@@ -4,6 +4,20 @@
 
 Studio-quality catalog vehicle images with transparent backgrounds, wherever your agent works. One repository, native packaging for each client, plus the vendor-neutral [Open Plugins](https://agent-plugins.org) manifest.
 
+## Get started
+
+> Help me get started with car images.
+
+You can also go straight to your question.
+
+- **Is my list of cars supported?** Paste a year, make and model per line or attach a CSV. See matches and gaps in chat. For a saved report, enter your email on [Check my list](https://carimage.dev/customers?ref=plugin#check).
+- **Show me a free preview of a 2024 Porsche 911.** See a stored preview in its available paint and angle. List checks and previews use none of your vehicle images.
+- **Can I keep the images in my app?** Compare plans and packs for your volume, commercial use and hosting needs.
+
+Sign in to try your own colors and angles. Free includes 30 vehicle images per account for evaluation and personal projects. Previews and Free images show a carimage.dev license plate where it fits. Side and top views on Free are limited to 1,024 px.
+
+## Vehicle images
+
 Any make, model and year from **1931 to 2027** — 1,651 makes and 43,971 models from the open [`@meterapp/vehicle-db`](https://github.com/MeterApp/vehicle-db) catalog, each make, model and year with its own page at [carimage.dev/cars](https://carimage.dev/cars?ref=plugin). Nine angles (default: Front three-quarter facing left, `view=front-3-4`, 35°), any paint color (15 named presets or any hex), PNG/WebP/JPG up to 2560 px (1024 px for older images), delivered at any width × height (`fit` contain, cover or inside), transparent or on a solid background, optionally trimmed to the car (or framed by a preset: consistent, tight, balanced) and grounded with a soft shadow. Plus free VIN decoding and stable vehicle ids.
 
 **Plans count vehicle images (one vehicle in one color from one angle, once a month, delivered as often as needed at any size) · Free 30 per account, then a one-time courtesy of 30 · Pro $99/mo 2,500 · Business $199/mo 10,000 · no overage · VIN decoding free · one-time Image Packs to self-host for good.**
@@ -21,7 +35,7 @@ Car Image prepares other views on request. An image request for a view in the qu
 
 ### Claude Code
 
-This marketplace installs the [Claude package](claude/README.md) with six vehicle-image skills.
+This marketplace installs the [Claude package](claude/README.md) with seven vehicle-image skills.
 
 In one step:
 
@@ -41,10 +55,9 @@ Or add the marketplace first, then install from it:
 ```bash
 codex plugin marketplace add MeterApp/car-image-plugins
 codex plugin add car-image@meterapp
-codex mcp login car-image
 ```
 
-The last line signs in with your browser. Without it Codex lists the server as "Not logged in" and starts without the tools.
+Start a new session and ask “Help me get started with car images.” To connect your account later, run `codex mcp login car-image`, approve in the browser and start a new session.
 
 ### Cursor
 
@@ -101,10 +114,11 @@ The CLI, [`@meterapp/car-image`](https://www.npmjs.com/package/@meterapp/car-ima
 
 ## What you get
 
-The root package has seven skills. The [Claude package](claude/README.md) has six vehicle-image skills. Each package connects to the free catalog server and an account server.
+The root package has eight skills. The [Claude package](claude/README.md) has seven vehicle-image skills. Each package connects to the free catalog server and an account server.
 
 | Skill | Job |
 | --- | --- |
+| `car-image-setup` | Get started with a list check, a preview, a plan comparison or your own images |
 | `car-image` | Show or fetch an image: the two steps (look up, then show by id), conversation use, angles, paint and sizing, costs, error handling |
 | `vehicle-catalog` | The lookup that comes first: a name or a VIN → the exact catalog vehicle and its stable id; confidence, years, variants and body styles, offline lookups |
 | `car-image-urls` | Signed URLs for pages, emails and documents — no key in the browser; inventory grids from a list of VINs |

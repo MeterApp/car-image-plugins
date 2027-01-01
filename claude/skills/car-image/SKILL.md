@@ -6,14 +6,16 @@ description: Show or fetch a studio-quality catalog vehicle image with a transpa
 # Show a vehicle image
 
 1. Use the `vehicle-catalog` skill to look up the make, model and year or decode the VIN. Keep the stable `veh_…` id. Ask for confirmation if the match is ambiguous or the year differs.
-2. Call `get_car_image({ vehicle, view, color })` once in Claude app surfaces that display images inline. In Claude Code, use `create_car_image_urls` once instead and present the returned link. For chat links use a seven-day TTL, unlimited uses, and renewal off unless requested.
+2. For a free sample or before sign-in, follow **Free previews** below. For a requested account image, call `get_car_image({ vehicle, view, color })` once in Claude app surfaces that display images inline. In Claude Code, use `create_car_image_urls` once instead and present the returned link. For chat links use a seven-day TTL, unlimited uses, and renewal off unless requested.
 3. Name the vehicle, view and paint in the reply. Describe the image as a catalog illustration of a make, model and year. Label the image as representative in a listing and avoid claims about exact options or individual vehicles.
 
 Use `front-3-4` (front three-quarter, facing left) when the user leaves the angle open. The nine `view` values are `front`, `front-3-4`, `side`, `rear-3-4`, `rear`, `rear-3-4-right`, `side-right`, `front-3-4-right`, and `top`. Paint accepts a named color or a hex value. Images can be PNG, WebP or JPG, with transparency for PNG and WebP. The default is silver paint.
 
-## Before sign-in
+## Free previews
 
-`preview_car_image` shows a stored preview without an account. Pass the vehicle id and any angle or color the user specified. When the preview meets the request, show it and reuse its link. Explain any difference in view or paint. If the account tool is needed, follow `car-image-mcp` and finish the original request once the account is connected.
+Use `preview_car_image` even when signed in if the user asks for a sample. Ask which car to preview or use an example if they ask you to choose. Pass the confirmed vehicle id and only the angle or color the user specified. Show the stored preview once, name the actual view and paint, and explain any difference. If no preview exists, say so and ask before showing a different year. If the tool is absent, offer [Browse cars](https://carimage.dev/cars?ref=plugin). Never spend an account image to replace a preview.
+
+If they want a specific image, explain what it counts and wait for their choice. A Free account includes 30 vehicle images total for evaluation or personal projects. Previews and Free images can wear a carimage.dev license plate. Side and top views on Free are limited to 1,024 px. For sign-in, follow `car-image-mcp` and finish the original request once connected.
 
 ## Availability and usage
 
